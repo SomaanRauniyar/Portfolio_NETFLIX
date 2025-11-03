@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ExperienceTimeline } from '@/components/experience-timeline';
+import { projects } from '@/lib/data';
 
 export default function ExperiencePage() {
   const [selectedExperience, setSelectedExperience] =
@@ -39,19 +40,52 @@ export default function ExperiencePage() {
     data: PlaceHolderImages.find((p) => p.id === m.id),
   }));
 
+  const backgroundProjects = projects.slice(0, 5);
+  const projectImages = backgroundProjects.map(p => PlaceHolderImages.find(img => img.id === p.imageId)).filter(Boolean);
+
+
   return (
     <>
-      <div className="relative overflow-x-auto overflow-y-hidden py-24 min-h-[calc(100vh-10rem)] no-scrollbar">
-        <div className="container relative z-10 text-center mb-16">
-           <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl text-white/90">
-                THE DATA SCIENTIST'S PATH: 
-                <span className="block text-3xl text-primary/80 mt-2">Quantifiable Impact</span>
-            </h1>
-            <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
-              A chronological journey through my key milestones and achievements. Click any point for details.
-            </p>
+      <div className="relative overflow-hidden flex flex-col items-center justify-center py-24 min-h-[calc(100vh-10rem)]">
+        {/* Background Collage */}
+        <div className="absolute inset-0 w-full h-full z-0">
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-4 p-4 transform -rotate-12 scale-150">
+            {projectImages.map((image, index) => (
+              image && <div key={index} className="aspect-2/3 relative rounded-lg overflow-hidden opacity-30">
+                <Image
+                  src={image.imageUrl}
+                  alt={image.description}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={image.imageHint}
+                />
+              </div>
+            ))}
+             {projectImages.map((image, index) => (
+              image && <div key={`dup-${index}`} className="aspect-2/3 relative rounded-lg overflow-hidden opacity-30">
+                <Image
+                  src={image.imageUrl}
+                  alt={image.description}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={image.imageHint}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="absolute inset-0 bg-background/90"></div>
         </div>
-        <div className="container mx-auto px-4 md:px-0">
+        
+        <div className="container relative z-10 text-center mb-16">
+          <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl text-white/90">
+            THE DATA SCIENTIST'S PATH:
+            <span className="block text-3xl text-primary/80 mt-2">Quantifiable Impact</span>
+          </h1>
+          <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
+            A chronological journey through my key milestones and achievements. Click any point for details.
+          </p>
+        </div>
+        <div className="container mx-auto px-4 md:px-0 relative z-10 w-full">
           <ExperienceTimeline experiences={experiences} onNodeClick={handleNodeClick} />
         </div>
       </div>
@@ -83,84 +117,84 @@ export default function ExperiencePage() {
                 </div>
               </div>
             )}
-             {selectedExperience?.keyMetric && (
-                <div className="bg-primary/20 border border-primary/50 text-primary py-2 px-4 rounded-lg text-center font-bold font-headline text-lg mb-4">
-                    {selectedExperience.keyMetric}
-                </div>
-             )}
+            {selectedExperience?.keyMetric && (
+              <div className="bg-primary/20 border border-primary/50 text-primary py-2 px-4 rounded-lg text-center font-bold font-headline text-lg mb-4">
+                {selectedExperience.keyMetric}
+              </div>
+            )}
           </DialogHeader>
           <ScrollArea className="flex-grow pr-6 -mr-6">
-             <div 
-              className="prose prose-invert prose-p:text-muted-foreground max-w-none" 
+            <div
+              className="prose prose-invert prose-p:text-muted-foreground max-w-none"
               dangerouslySetInnerHTML={{ __html: selectedExperience?.details ?? '' }}
             />
 
-              {selectedExperience?.tags && selectedExperience.tags.length > 0 && (
-                <div className="my-6">
-                   <h4 className="font-headline text-xl font-semibold mb-4 text-white">
-                      Key Technologies
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedExperience.tags.map((tag) => (
-                        <span key={tag} className="bg-secondary text-secondary-foreground px-3 py-1 rounded-full text-sm">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+            {selectedExperience?.tags && selectedExperience.tags.length > 0 && (
+              <div className="my-6">
+                <h4 className="font-headline text-xl font-semibold mb-4 text-white">
+                  Key Technologies
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedExperience.tags.map((tag) => (
+                    <span key={tag} className="bg-secondary text-secondary-foreground px-3 py-1 rounded-full text-sm">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-              )}
+              </div>
+            )}
 
-              {selectedExperienceMedia && selectedExperienceMedia.length > 0 && (
+            {selectedExperienceMedia && selectedExperienceMedia.length > 0 && (
+              <div className="my-6">
+                <h4 className="font-headline text-xl font-semibold mb-4 text-white">
+                  Media
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {selectedExperienceMedia.map(
+                    (media, index) =>
+                      media.data && (
+                        <div
+                          key={index}
+                          className="relative aspect-video rounded-lg overflow-hidden"
+                        >
+                          <Image
+                            src={media.data.imageUrl}
+                            alt={media.data.description}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={media.data.imageHint}
+                          />
+                        </div>
+                      )
+                  )}
+                </div>
+              </div>
+            )}
+
+            {selectedExperience?.links &&
+              selectedExperience.links.length > 0 && (
                 <div className="my-6">
                   <h4 className="font-headline text-xl font-semibold mb-4 text-white">
-                    Media
+                    Related Links
                   </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {selectedExperienceMedia.map(
-                      (media, index) =>
-                        media.data && (
-                          <div
-                            key={index}
-                            className="relative aspect-video rounded-lg overflow-hidden"
-                          >
-                            <Image
-                              src={media.data.imageUrl}
-                              alt={media.data.description}
-                              fill
-                              className="object-cover"
-                              data-ai-hint={media.data.imageHint}
-                            />
-                          </div>
-                        )
-                    )}
+                  <div className="flex flex-col space-y-2">
+                    {selectedExperience.links.map((link, index) => (
+                      <Button
+                        key={index}
+                        variant="outline"
+                        asChild
+                        className="justify-start"
+                      >
+                        <Link href={link.url} target="_blank">
+                          <Paperclip className="mr-2 h-4 w-4" />
+                          {link.label}
+                          <ExternalLink className="ml-auto h-4 w-4 text-muted-foreground" />
+                        </Link>
+                      </Button>
+                    ))}
                   </div>
                 </div>
               )}
-
-              {selectedExperience?.links &&
-                selectedExperience.links.length > 0 && (
-                  <div className="my-6">
-                    <h4 className="font-headline text-xl font-semibold mb-4 text-white">
-                      Related Links
-                    </h4>
-                    <div className="flex flex-col space-y-2">
-                      {selectedExperience.links.map((link, index) => (
-                        <Button
-                          key={index}
-                          variant="outline"
-                          asChild
-                          className="justify-start"
-                        >
-                          <Link href={link.url} target="_blank">
-                            <Paperclip className="mr-2 h-4 w-4" />
-                            {link.label}
-                            <ExternalLink className="ml-auto h-4 w-4 text-muted-foreground" />
-                          </Link>
-                        </Button>
-                      ))}
-                    </div>
-                  </div>
-                )}
           </ScrollArea>
         </DialogContent>
       </Dialog>
