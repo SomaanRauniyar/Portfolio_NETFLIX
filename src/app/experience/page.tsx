@@ -1,169 +1,97 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Calendar, ExternalLink, Paperclip } from 'lucide-react';
-
-import { experiences } from '@/lib/data';
-import type { Experience } from '@/lib/types';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Button } from '@/components/ui/button';
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { ExperienceTimeline3D } from '@/components/experience-timeline-3d';
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import { Button } from '@/components/ui/button';
+import { ExperienceCard } from '@/components/experience-card';
+import { experiences }from '@/lib/data';
+import { skills } from '@/lib/skills';
+import { SkillCard } from '@/components/skill-card';
+import { ArrowRight } from 'lucide-react';
 
 export default function ExperiencePage() {
-  const [selectedExperience, setSelectedExperience] =
-    useState<Experience | null>(null);
-
-  const handleNodeClick = (experience: Experience) => {
-    setSelectedExperience(experience);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedExperience(null);
-  };
-
-  const selectedExperienceImage = selectedExperience?.imageId
-    ? PlaceHolderImages.find((p) => p.id === selectedExperience.imageId)
-    : null;
-  const selectedExperienceMedia = selectedExperience?.media?.map((m) => ({
-    ...m,
-    data: PlaceHolderImages.find((p) => p.id === m.id),
-  }));
+  const featuredExperiences = experiences.filter(exp => ['exp-hdfc', 'exp-tgbh', 'exp-hackrush'].includes(exp.id));
+  const featuredSkills = skills.slice(0, 6);
 
   return (
-    <>
-      <div className="relative overflow-hidden flex flex-col items-center justify-center pt-24 pb-12 min-h-screen">
-        <div className="container relative z-10 text-center mb-16">
-          <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl text-white/90">
-            THE DATA SCIENTIST'S PATH:
-            <span className="block text-3xl text-primary/80 mt-2">Quantifiable Impact</span>
-          </h1>
-          <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
-            A chronological journey through my key milestones and achievements. Click any point for details.
-          </p>
+    <div className="flex flex-col min-h-screen">
+      <section className="relative w-full h-[60vh] min-h-[500px] flex items-center justify-start text-left overflow-hidden">
+        <Image
+          src="https://picsum.photos/seed/journey/1920/1080"
+          alt="My Professional Journey"
+          fill
+          className="object-cover -z-10"
+          data-ai-hint="futuristic desk"
+          priority
+        />
+        <div className="absolute inset-0 bg-black/60 z-0" />
+        <div className="container z-10">
+          <div className="max-w-2xl">
+            <h1 className="font-headline text-5xl font-bold tracking-tighter sm:text-6xl md:text-7xl text-foreground">
+              MY PROFESSIONAL JOURNEY
+            </h1>
+            <p className="mt-4 text-lg text-muted-foreground md:text-xl">
+              Explore a timeline of my roles, projects, and collaborations that have shaped my expertise in data science and AI.
+            </p>
+            <div className="mt-8">
+              <Button asChild size="lg">
+                <Link href="/projects">VIEW MY WORK</Link>
+              </Button>
+            </div>
+          </div>
         </div>
-        <div className="w-full h-[50vh] container mx-auto px-4 md:px-0 relative z-10">
-          <ExperienceTimeline3D experiences={experiences} onNodeClick={handleNodeClick} />
+      </section>
+
+      <div className="container py-12 md:py-24 space-y-16">
+        <div>
+          <h3 className="font-headline text-2xl font-bold tracking-tight mb-4 text-white">
+            Featured Roles & Companies
+          </h3>
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: false,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-4">
+              {featuredExperiences.map((experience) => (
+                <CarouselItem
+                  key={experience.id}
+                  className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
+                >
+                  <ExperienceCard experience={experience} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
+            <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
+          </Carousel>
+        </div>
+
+        <div>
+           <div className="flex justify-between items-center mb-4">
+            <h3 className="font-headline text-2xl font-bold tracking-tight text-white">
+                Skill Unlocks & Tech Stacks
+            </h3>
+            <Button variant="link" asChild>
+                <Link href="/skills">View All <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+           </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {featuredSkills.map((skill) => (
+                <SkillCard key={skill.name} skill={skill} />
+            ))}
+          </div>
         </div>
       </div>
-
-      <Dialog
-        open={!!selectedExperience}
-        onOpenChange={(isOpen) => !isOpen && handleCloseModal()}
-      >
-        <DialogContent className="max-w-3xl h-[90vh] flex flex-col bg-card/90 backdrop-blur-sm">
-          <DialogHeader>
-            {selectedExperienceImage && (
-              <div className="relative w-full h-64 rounded-t-lg overflow-hidden mb-4">
-                <Image
-                  src={selectedExperienceImage.imageUrl}
-                  alt={selectedExperienceImage.description}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={selectedExperienceImage.imageHint}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                <div className="absolute bottom-4 left-4">
-                  <DialogTitle className="text-3xl font-headline text-white">
-                    {selectedExperience?.title}
-                  </DialogTitle>
-                  <DialogDescription className="text-gray-300">
-                    <Calendar className="inline-block w-4 h-4 mr-2" />
-                    {selectedExperience?.duration}
-                  </DialogDescription>
-                </div>
-              </div>
-            )}
-            {selectedExperience?.keyMetric && (
-              <div className="bg-primary/20 border border-primary/50 text-primary py-2 px-4 rounded-lg text-center font-bold font-headline text-lg mb-4">
-                {selectedExperience.keyMetric}
-              </div>
-            )}
-          </DialogHeader>
-          <ScrollArea className="flex-grow pr-6 -mr-6">
-            <div
-              className="prose prose-invert prose-p:text-muted-foreground max-w-none"
-              dangerouslySetInnerHTML={{ __html: selectedExperience?.details ?? '' }}
-            />
-
-            {selectedExperience?.tags && selectedExperience.tags.length > 0 && (
-              <div className="my-6">
-                <h4 className="font-headline text-xl font-semibold mb-4 text-white">
-                  Key Technologies
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {selectedExperience.tags.map((tag) => (
-                    <span key={tag} className="bg-secondary text-secondary-foreground px-3 py-1 rounded-full text-sm">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {selectedExperienceMedia && selectedExperienceMedia.length > 0 && (
-              <div className="my-6">
-                <h4 className="font-headline text-xl font-semibold mb-4 text-white">
-                  Media
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {selectedExperienceMedia.map(
-                    (media, index) =>
-                      media.data && (
-                        <div
-                          key={index}
-                          className="relative aspect-video rounded-lg overflow-hidden"
-                        >
-                          <Image
-                            src={media.data.imageUrl}
-                            alt={media.data.description}
-                            fill
-                            className="object-cover"
-                            data-ai-hint={media.data.imageHint}
-                          />
-                        </div>
-                      )
-                  )}
-                </div>
-              </div>
-            )}
-
-            {selectedExperience?.links &&
-              selectedExperience.links.length > 0 && (
-                <div className="my-6">
-                  <h4 className="font-headline text-xl font-semibold mb-4 text-white">
-                    Related Links
-                  </h4>
-                  <div className="flex flex-col space-y-2">
-                    {selectedExperience.links.map((link, index) => (
-                      <Button
-                        key={index}
-                        variant="outline"
-                        asChild
-                        className="justify-start"
-                      >
-                        <Link href={link.url} target="_blank">
-                          <Paperclip className="mr-2 h-4 w-4" />
-                          {link.label}
-                          <ExternalLink className="ml-auto h-4 w-4 text-muted-foreground" />
-                        </Link>
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              )}
-          </ScrollArea>
-        </DialogContent>
-      </Dialog>
-    </>
+    </div>
   );
 }

@@ -46,19 +46,18 @@ export function AppHeader() {
           </Link>
         </div>
         <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-          {navLinks.map(({ href, label, icon: Icon }) => (
+          {navLinks.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               className={cn(
-                'flex items-center gap-2 transition-colors hover:text-primary',
+                'transition-colors hover:text-primary',
                 pathname === href
                   ? 'text-primary font-semibold'
                   : 'text-muted-foreground'
               )}
             >
-              <Icon className="h-4 w-4" />
-              {label}
+              {label.split('(')[0]}
             </Link>
           ))}
         </nav>
