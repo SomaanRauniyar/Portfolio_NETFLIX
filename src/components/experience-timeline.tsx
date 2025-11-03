@@ -26,7 +26,7 @@ interface ExperienceTimelineProps {
 const CatPaw = ({ isVisible, isRightSide }: { isVisible: boolean; isRightSide: boolean }) => (
   <div
     className={cn(
-      "absolute -bottom-8 w-24 h-24 text-primary transition-transform duration-300 ease-out pointer-events-none",
+      "absolute -bottom-8 w-24 h-24 text-white transition-transform duration-300 ease-out pointer-events-none",
       isRightSide ? "right-[-3rem] rotate-[60deg]" : "left-[-3rem] -rotate-[120deg] scale-x-[-1]",
       isVisible ? "translate-y-0" : "translate-y-full"
     )}
@@ -121,7 +121,7 @@ export function ExperienceTimeline({ experiences }: ExperienceTimelineProps) {
                 </div>
               )}
 
-              {selectedExperience?.links && selectedExperience.links.length > 0 && (
+              {selectedExperience?.links && selectedExperience.links.length > <strong><mark>0</mark></strong> && (
                 <div className="my-6">
                   <h4 className="font-headline text-xl font-semibold mb-4">Related Links</h4>
                   <div className="flex flex-col space-y-2">
