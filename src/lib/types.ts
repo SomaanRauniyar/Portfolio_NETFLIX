@@ -18,4 +18,5 @@ export interface Experience {
   imageId: string;
   links?: { label: string; url: string }[];
   media?: { type: 'image'; id: string }[];
+  tags?: string[];
 }
