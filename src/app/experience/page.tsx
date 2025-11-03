@@ -2,13 +2,17 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ExperienceCard } from '@/components/experience-card';
 import { experiences } from '@/lib/data';
 import { ArrowRight, Layers } from 'lucide-react';
+import type { Experience } from '@/lib/types';
+import { ExperienceDetail } from '@/components/experience-detail';
 
 export default function ExperiencePage() {
   const featuredExperiences = experiences.filter(exp => ['exp-hdfc', 'exp-tgbh', 'exp-hackrush', 'exp-aerospanza'].includes(exp.id));
+  const [selectedExperience, setSelectedExperience] = useState<Experience | null>(null);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -46,7 +50,7 @@ export default function ExperiencePage() {
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-12">
              {featuredExperiences.map((experience) => (
-                <ExperienceCard key={experience.id} experience={experience} />
+                <ExperienceCard key={experience.id} experience={experience} onCardClick={() => setSelectedExperience(experience)} />
               ))}
           </div>
         </div>
@@ -70,6 +74,17 @@ export default function ExperiencePage() {
           </Link>
         </div>
       </div>
+      {selectedExperience && (
+        <ExperienceDetail 
+            experience={selectedExperience} 
+            isOpen={!!selectedExperience}
+            onOpenChange={(isOpen) => {
+                if (!isOpen) {
+                    setSelectedExperience(null);
+                }
+            }}
+        />
+      )}
     </div>
   );
 }

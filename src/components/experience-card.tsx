@@ -9,9 +9,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 interface ExperienceCardProps {
   experience: Experience;
+  onCardClick: () => void;
 }
 
-export function ExperienceCard({ experience }: ExperienceCardProps) {
+export function ExperienceCard({ experience, onCardClick }: ExperienceCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -44,11 +45,18 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
     };
   }, [isHovered, allImages.length]);
 
+  const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Stop propagation to prevent nested click handlers from firing.
+    e.stopPropagation(); 
+    onCardClick();
+  };
+
   return (
     <div 
-        className="relative"
+        className="relative cursor-pointer"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        onClick={handleCardClick}
     >
         <motion.div
             className="absolute -inset-4 z-20"

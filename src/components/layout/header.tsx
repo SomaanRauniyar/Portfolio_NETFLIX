@@ -9,9 +9,8 @@ import {
   Film,
   History,
   Layers,
-  Heart,
+  Camera,
   Mail,
-  Dices,
 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -24,7 +23,7 @@ const navLinks = [
   { href: '/projects', label: 'Projects (Originals)', icon: Film },
   { href: '/experience', label: 'Work History (The Timeline)', icon: History },
   { href: '/skills', label: 'Skills (Tech Stack)', icon: Layers },
-  { href: '/hobbies', label: 'Hobbies', icon: Dices },
+  { href: '/gallery', label: 'Gallery', icon: Camera },
   { href: '/contact', label: 'Contact', icon: Mail },
 ];
 
