@@ -17,13 +17,34 @@ import {
 } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
 
 interface ExperienceTimelineProps {
   experiences: Experience[];
 }
 
+const CatPaw = ({ isVisible, isRightSide }: { isVisible: boolean; isRightSide: boolean }) => (
+  <div
+    className={cn(
+      "absolute -bottom-8 w-24 h-24 text-primary transition-transform duration-300 ease-out pointer-events-none",
+      isRightSide ? "right-[-3rem] rotate-[60deg]" : "left-[-3rem] -rotate-[120deg] scale-x-[-1]",
+      isVisible ? "translate-y-0" : "translate-y-full"
+    )}
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M57.5,76c-3.2,0-5.8,2.6-5.8,5.8s2.6,5.8,5.8,5.8s5.8-2.6,5.8-5.8S60.7,76,57.5,76z"/>
+      <path d="M74.2,69.2c-3.2,0-5.8,2.6-5.8,5.8s2.6,5.8,5.8,5.8s5.8-2.6,5.8-5.8S77.4,69.2,74.2,69.2z"/>
+      <path d="M85.8,51.7c-3.2,0-5.8,2.6-5.8,5.8s2.6,5.8,5.8,5.8s5.8-2.6,5.8-5.8S89,51.7,85.8,51.7z"/>
+      <path d="M90,30.8c-3.2,0-5.8,2.6-5.8,5.8s2.6,5.8,5.8,5.8s5.8-2.6,5.8-5.8S93.2,30.8,90,30.8z"/>
+      <path d="M83.8,88.9c-16.1,9.3-36.4,3.8-45.6-12.3c-2.3-4-3.9-8.3-4.7-12.9c-3.3-19.1,6.5-38.1,25.6-41.4c19.1-3.3,38.1,6.5,41.4,25.6c0.8,4.6,0.8,9.3,0,13.9c-0.4,2.5-0.9,4.9-1.5,7.2C96,73.8,91.2,83.4,83.8,88.9z"/>
+    </svg>
+  </div>
+);
+
+
 export function ExperienceTimeline({ experiences }: ExperienceTimelineProps) {
   const [selectedExperience, setSelectedExperience] = useState<Experience | null>(null);
+  const [hoveredExperience, setHoveredExperience] = useState<string | null>(null);
 
   const handleNodeClick = (experience: Experience) => {
     setSelectedExperience(experience);
@@ -41,19 +62,21 @@ export function ExperienceTimeline({ experiences }: ExperienceTimelineProps) {
       <div className="relative container mx-auto px-6 flex flex-col space-y-8">
         <div className="absolute z-0 w-2 h-full bg-card shadow-md inset-0 left-1/2 -translate-x-1/2"></div>
         {experiences.map((experience, index) => {
-          const image = PlaceHolderImages.find(p => p.id === experience.imageId);
           const isRightSide = index % 2 === 0;
 
           return (
             <div key={experience.id} className="relative flex items-center" style={{ justifyContent: isRightSide ? 'flex-end' : 'flex-start' }}>
               <div className="w-1/2" style={{ paddingRight: isRightSide ? '2rem' : '0', paddingLeft: isRightSide ? '0' : '2rem', textAlign: isRightSide ? 'right' : 'left' }}>
                 <div 
-                  className="bg-card p-6 rounded-lg shadow-lg cursor-pointer transition-all duration-300 hover:shadow-primary/20 hover:border-primary/50 border border-transparent hover:-translate-y-1"
+                  className="relative bg-card p-6 rounded-lg shadow-lg cursor-pointer transition-all duration-300 hover:shadow-primary/20 hover:border-primary/50 border border-transparent hover:-translate-y-1 overflow-hidden"
                   onClick={() => handleNodeClick(experience)}
+                  onMouseEnter={() => setHoveredExperience(experience.id)}
+                  onMouseLeave={() => setHoveredExperience(null)}
                 >
                   <Badge variant="outline" className="mb-2">{experience.year}</Badge>
                   <h3 className="text-xl font-headline font-bold text-foreground">{experience.title}</h3>
                   <p className="text-muted-foreground mt-2">{experience.description}</p>
+                   <CatPaw isVisible={hoveredExperience === experience.id} isRightSide={isRightSide} />
                 </div>
               </div>
               <div className="absolute w-5 h-5 rounded-full bg-primary z-10 left-1/2 -translate-x-1/2 flex items-center justify-center">
