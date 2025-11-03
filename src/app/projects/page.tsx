@@ -1,25 +1,24 @@
 import { projects } from '@/lib/data';
-import { ProjectCard } from '@/components/project-card';
+import { ProjectCarousel } from '@/components/project-carousel';
 import { Github, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ProjectsPage() {
   return (
-    <div className="container py-12 md:py-24">
-      <div className="text-center mb-12">
-        <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl">
+    <div className="container py-12 md:py-24 space-y-16">
+      <div className="text-left mb-4">
+        <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl text-white">
           My Projects
         </h1>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-          A collection of my work, from hackathon prototypes to full-fledged applications.
+        <p className="mt-2 max-w-2xl text-lg text-muted-foreground">
+          A collection of my work, from hackathon prototypes to full-fledged applications. Hover over any card for more details.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+      <ProjectCarousel projects={projects} title="All Projects" />
+      <ProjectCarousel projects={projects.filter(p => p.tags.includes('Python'))} title="Python & Machine Learning" />
+      <ProjectCarousel projects={projects.filter(p => p.tags.includes('NLP'))} title="Natural Language Processing" />
+
 
       <div className="mt-16">
         <Link href="https://github.com/SomaanRauniyar" target="_blank" rel="noopener noreferrer" className="block group">

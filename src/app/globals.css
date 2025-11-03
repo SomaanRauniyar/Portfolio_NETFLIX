@@ -4,48 +4,48 @@
 
 @layer base {
   :root {
-    --background: 235 67% 21%;
-    --foreground: 210 40% 98%;
-    --card: 235 62% 30%;
-    --card-foreground: 210 40% 98%;
-    --popover: 235 62% 25%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 180 100% 50%;
-    --primary-foreground: 235 67% 10%;
-    --secondary: 235 62% 30%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 235 62% 30%;
-    --muted-foreground: 210 40% 60%;
-    --accent: 180 100% 40%;
-    --accent-foreground: 210 40% 98%;
+    --background: 0 0% 8%; /* Near-black for a cinematic feel */
+    --foreground: 0 0% 98%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 356 92% 52%; /* Netflix Red */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 356 92% 45%; /* Slightly darker red for accents */
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 235 62% 40%;
-    --input: 235 62% 40%;
-    --ring: 180 100% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 356 92% 52%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 235 67% 21%;
-    --foreground: 210 40% 98%;
-    --card: 235 62% 30%;
-    --card-foreground: 210 40% 98%;
-    --popover: 235 62% 25%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 180 100% 50%;
-    --primary-foreground: 235 67% 10%;
-    --secondary: 235 62% 30%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 235 62% 30%;
-    --muted-foreground: 210 40% 60%;
-    --accent: 180 100% 40%;
-    --accent-foreground: 210 40% 98%;
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 356 92% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 356 92% 45%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 235 62% 40%;
-    --input: 235 62% 40%;
-    --ring: 180 100% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 356 92% 52%;
   }
 }
 
@@ -55,5 +55,18 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Netflix-style Card Hover Effect */
+@layer components {
+  .project-card-container {
+    @apply transition-transform duration-300 ease-in-out;
+  }
+  .project-card-container:hover {
+    @apply scale-110 z-10;
+  }
+  .project-card-container:hover .project-card-details {
+      @apply opacity-100;
   }
 }
