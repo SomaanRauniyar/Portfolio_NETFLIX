@@ -5,30 +5,19 @@ import { ArrowRight, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ProjectCarousel } from '@/components/project-carousel';
 import { projects } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import ThreeBackground from '@/components/three-background';
 
 const featuredProjects = projects;
-const heroImage = PlaceHolderImages.find(p => p.id === 'hero-image');
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <section className="relative w-full h-[90vh] min-h-[700px] flex items-end justify-start text-left overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {heroImage && (
-             <Image
-                src={heroImage.imageUrl}
-                alt={heroImage.description}
-                fill
-                className="object-cover"
-                data-ai-hint={heroImage.imageHint}
-                priority
-             />
-          )}
+       <div className="absolute inset-0 z-0">
+          <ThreeBackground />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent" />
         </div>
+      <section className="relative w-full h-[90vh] min-h-[700px] flex items-end justify-start text-left overflow-hidden">
         <div className="relative z-10 container px-4 md:px-6 pb-24 md:pb-32">
           <div className="max-w-2xl">
             <h1 className="font-headline text-5xl font-bold tracking-wider sm:text-6xl md:text-7xl lg:text-8xl uppercase text-primary">
@@ -49,7 +38,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="container py-12 md:py-16 space-y-16">
+      <div className="container py-12 md:py-16 space-y-16 z-10">
         <section id="featured-projects">
           <h2 className="font-headline text-3xl font-bold tracking-tight mb-4 text-white">
             Featured Projects
