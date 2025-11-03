@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="grad1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" style="stop-color:hsl(210, 100%, 50%);stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:hsl(210, 100%, 50%);stop-opacity:0" />
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="hsl(224, 71%, 4%)" />
+  <g stroke="hsl(210, 100%, 50%)" stroke-opacity="0.1">
+    <path d="M960 0 V1080" stroke-width="1"/>
+    <path d="M0 540 H1920" stroke-width="1"/>
+    <circle cx="960" cy="540" r="100" stroke-width="1" fill="none" />
+    <circle cx="960" cy="540" r="200" stroke-width="1" fill="none" />
+    <circle cx="960" cy="540" r="300" stroke-width="1" fill="none" />
+    <circle cx="960" cy="540" r="400" stroke-width="1" fill="none" />
+    <circle cx="960" cy="540" r="500" stroke-width="1" fill="none" />
+  </g>
+  <g stroke="hsl(210, 100%, 50%)" stroke-opacity="0.3" fill="none" filter="url(#glow)">
+    <path d="M960,540 L1160,440 L1360,540" stroke-width="2"/>
+    <path d="M960,540 L760,640 L560,540" stroke-width="2"/>
+    <path d="M960,540 L960,340 L1060,290" stroke-width="2"/>
+    <path d="M960,540 L960,740 L860,790" stroke-width="2"/>
+    <path d="M960,540 L1100,680 L1200,780" stroke-width="2"/>
+    <path d="M960,540 L820,400 L720,300" stroke-width="2"/>
+  </g>
+  <g>
+    <circle cx="1160" cy="440" r="5" fill="hsl(210, 100%, 50%)" filter="url(#glow)"/>
+    <circle cx="760" cy="640" r="5" fill="hsl(210, 100%, 50%)" filter="url(#glow)"/>
+    <circle cx="1060" cy="290" r="5" fill="hsl(210, 100%, 50%)" filter="url(#glow)"/>
+    <circle cx="860" cy="790" r="5" fill="hsl(210, 100%, 50%)" filter="url(#glow)"/>
+    <circle cx="1200" cy="780" r="5" fill="hsl(210, 100%, 50%)" filter="url(#glow)"/>
+    <circle cx="720" cy="300" r="5" fill="hsl(210, 100%, 50%)" filter="url(#glow)"/>
+  </g>
+</svg>
