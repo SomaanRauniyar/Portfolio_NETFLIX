@@ -39,50 +39,62 @@
     {
       "id": "exp-srm-university",
       "description": "A university campus building",
-      "imageUrl": "https://images.unsplash.com/photo-1583373834259-46cc92173cb7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx1bml2ZXJzaXR5JTIwY2FtcHVzfGVufDB8fHx8MTc2MjE0MjQ4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1554473675-d0904f3cbf38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx1bml2ZXJzaXR5JTIwY2FtcHVzfGVufDB8fHx8MTc2MjE0MjQ4NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "university campus"
     },
     {
       "id": "exp-srm-campus",
       "description": "A wide shot of a university campus",
-      "imageUrl": "https://images.unsplash.com/photo-1622604647545-0cada2f34470?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb2xsZWdlJTIwY2FtcHVzfGVufDB8fHx8MTc2MjE3MTExM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1591192633074-6965ca790522?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb2xsZWdlJTIwY2FtcHVzfGVufDB8fHx8MTc2MjE3MTExM3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "college campus"
     },
     {
       "id": "exp-hackathon",
       "description": "People collaborating at a hackathon event",
-      "imageUrl": "https://images.unsplash.com/photo-1624377632657-3902bfd35958?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZW9wbGUlMjBjb2Rpbmd8ZW58MHx8fHwxNzYyMTQyMTMzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1632910121591-29e2484c0259?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZW9wbGUlMjBjb2Rpbmd8ZW58MHx8fHwxNzYyMTQyMTMzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "people coding"
     },
     {
-      "id": "exp-hackathon-team",
-      "description": "A team of developers working together",
-      "imageUrl": "https://images.unsplash.com/photo-1492366254240-43affaefc3e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0ZWFtJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fDE3NjIxNTIyODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "team collaboration"
+      "id": "exp-hackrush",
+      "description": "Team photo from HackRush 1.0",
+      "imageUrl": "https://images.unsplash.com/photo-1733222765056-b0790217baa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxoYWNrYXRob24lMjBldmVudHxlbnwwfHx8fDE3NjIyMDU3Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hackathon event"
     },
     {
-      "id": "exp-internship",
-      "description": "A modern corporate office interior",
-      "imageUrl": "https://images.unsplash.com/photo-1686100510540-4c29a46de6e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb3Jwb3JhdGUlMjBvZmZpY2V8ZW58MHx8fHwxNzYyMTcxMTEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "corporate office"
+      "id": "exp-aerospanza",
+      "description": "Abstract image of aerospace technology",
+      "imageUrl": "https://images.unsplash.com/photo-1735081011442-66c6db9e2570?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWVyb3NwYWNlJTIwdGVjaHxlbnwwfHx8fDE3NjIyMDU3Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "aerospace tech"
     },
     {
-      "id": "exp-internship-desk",
-      "description": "A clean and modern work desk with a laptop",
-      "imageUrl": "https://images.unsplash.com/photo-1660722130895-21f0c850dc12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b3Jrc3RhdGlvbiUyMHNldHVwfGVufDB8fHx8MTc2MjE3MTExM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "workstation setup"
+      "id": "exp-namvoor",
+      "description": "Dashboard showing battery and energy metrics",
+      "imageUrl": "https://images.unsplash.com/photo-1653933686802-86d21b59b03b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpb3QlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzYyMjA1Nzc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "iot dashboard"
     },
     {
-      "id": "exp-ai-club",
-      "description": "A group of students in a workshop setting",
-      "imageUrl": "https://images.unsplash.com/photo-1596496356933-9b6e0b186b88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdHVkZW50cyUyMHdvcmtzaG9wfGVufDB8fHx8MTc2MjE1NDgwNHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "students workshop"
+      "id": "exp-tgbh",
+      "description": "Logo or banner for The Great Bengaluru Hackathon",
+      "imageUrl": "https://images.unsplash.com/photo-1549992790-4c8695e1e052?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoYWNrYXRob24lMjBhd2FyZHxlbnwwfHx8fDE3NjIyMDU3Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hackathon award"
     },
     {
-      "id": "exp-ai-club-workshop",
-      "description": "A person presenting in front of a group",
-      "imageUrl": "https://images.unsplash.com/photo-1715610258704-e8f9f5710fe0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwdWJsaWMlMjBzcGVha2luZ3xlbnwwfHx8fDE3NjIxNjA0MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "public speaking"
+      "id": "exp-tgbh-certificate",
+      "description": "Certificate for being a top 5 finalist",
+      "imageUrl": "https://images.unsplash.com/photo-1587653478919-9cdd825ea821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhd2FyZCUyMGNlcnRpZmljYXRlfGVufDB8fHx8MTc2MjEzNTM3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "award certificate"
+    },
+    {
+      "id": "exp-hdfc",
+      "description": "HDFC Life Insurance company logo on a building",
+      "imageUrl": "https://images.unsplash.com/photo-1462396240927-52058a6a84ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb3Jwb3JhdGUlMjBidWlsZGluZ3xlbnwwfHx8fDE3NjIxMTM0MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corporate building"
+    },
+    {
+      "id": "exp-hdfc-letter",
+      "description": "Internship offer or completion letter",
+      "imageUrl": "https://images.unsplash.com/photo-1644329771977-0a8c6e3928ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvZmZpY2lhbCUyMGRvY3VtZW50fGVufDB8fHx8MTc2MjExNjM0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "official document"
     }
   ]
 }
