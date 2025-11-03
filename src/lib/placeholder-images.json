@@ -55,22 +55,10 @@
       "imageHint": "people coding"
     },
     {
-      "id": "exp-hackrush",
-      "description": "Team photo from HackRush 1.0",
-      "imageUrl": "https://images.unsplash.com/photo-1733222765056-b0790217baa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxoYWNrYXRob24lMjBldmVudHxlbnwwfHx8fDE3NjIyMDU3Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "hackathon event"
-    },
-    {
       "id": "exp-aerospanza",
       "description": "Abstract image of aerospace technology",
       "imageUrl": "https://images.unsplash.com/photo-1735081011442-66c6db9e2570?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWVyb3NwYWNlJTIwdGVjaHxlbnwwfHx8fDE3NjIyMDU3Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "aerospace tech"
-    },
-    {
-      "id": "exp-namvoor",
-      "description": "Dashboard showing battery and energy metrics",
-      "imageUrl": "https://images.unsplash.com/photo-1653933686802-86d21b59b03b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpb3QlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzYyMjA1Nzc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "iot dashboard"
     },
     {
       "id": "exp-tgbh",
@@ -93,8 +81,38 @@
     {
       "id": "exp-hdfc-letter",
       "description": "Internship offer or completion letter",
-      "imageUrl": "https://images.unsplash.com/photo-1644329771977-0a8c6e3928ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvZmZpY2lhbCUyMGRvY3VtZW50fGVufDB8fHx8MTc2MjExNjM0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1644329771977-0a8c6e31928ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvZmZpY2lhbCUyMGRvY3VtZW50fGVufDB8fHx8MTc2MjExNjM0NXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "official document"
+    },
+    {
+      "id": "exp-intel",
+      "description": "Intel logo on a blue background",
+      "imageUrl": "https://images.unsplash.com/photo-1627843563095-f6e94676cfe0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxJTlRFTCUyMGxvZ298ZW58MHx8fHwxNzYyMjA1Nzc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "intel logo"
+    },
+    {
+      "id": "exp-intel-cert",
+      "description": "Certificate for Intel Unnati workshop",
+      "imageUrl": "https://images.unsplash.com/photo-1614850715694-e1f038b31d23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b3Jrc2hvcCUyMGNlcnRpZmljYXRlfGVufDB8fHx8MTc2MjIyMTE0MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "workshop certificate"
+    },
+    {
+      "id": "exp-hackrush-cert",
+      "description": "Certificate for HackRush 1.0",
+      "imageUrl": "https://images.unsplash.com/photo-1594539121469-6927a4e63710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYWNrYXRob24lMjBjZXJ0aWZpY2F0ZXxlbnwwfHx8fDE3NjIyMjEyODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hackathon certificate"
+    },
+    {
+      "id": "exp-quant-tech",
+      "description": "Abstract visualization of quantitative data",
+      "imageUrl": "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxxdWFudGl0YXRpdmUlMjBkYXRhfGVufDB8fHx8MTc2MjIyMTQ1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "quantitative data"
+    },
+    {
+      "id": "exp-quant-cert",
+      "description": "Certificate for quantitative techniques workshop",
+      "imageUrl": "https://images.unsplash.com/photo-1570823903328-323fa60a1697?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMGNlcnRpZmljYXRlfGVufDB8fHx8MTc2MjIyMTQ1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "workshop certificate"
     }
   ]
 }

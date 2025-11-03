@@ -9,6 +9,12 @@ interface ExperienceTimeline3DProps {
   onNodeClick: (experience: Experience) => void;
 }
 
+const colorMapping: { [key: string]: THREE.Color } = {
+  blue: new THREE.Color(0x00c8ff),    // Electric Blue
+  gold: new THREE.Color(0xffd700),    // Gold
+  green: new THREE.Color(0x39ff14),  // Neon Green
+};
+
 export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTimeline3DProps) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
@@ -23,8 +29,7 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
 
     // Camera
     const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
-    camera.position.z = 10;
-    camera.position.y = 1;
+    camera.position.set(0, 1, 12);
 
     // Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -33,28 +38,35 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
     currentMount.appendChild(renderer.domElement);
 
     // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
     scene.add(ambientLight);
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
-    directionalLight.position.set(5, 5, 5);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    directionalLight.position.set(5, 5, 10);
     scene.add(directionalLight);
 
     // Create Spheres and Lines
-    const sphereGeometry = new THREE.SphereGeometry(0.3, 32, 32);
-    const primaryMaterial = new THREE.MeshStandardMaterial({ color: 0xe50914, roughness: 0.4, metalness: 0.6 });
-    const hoverMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, metalness: 0.8 });
-
+    const sphereGeometry = new THREE.SphereGeometry(0.35, 32, 32);
+    
     const spheres: THREE.Mesh[] = [];
     const points: THREE.Vector3[] = [];
     const experienceMap = new WeakMap<THREE.Object3D, Experience>();
 
-    const totalWidth = 12;
+    const totalWidth = 14;
     const stepX = totalWidth / (experiences.length - 1);
 
     experiences.forEach((exp, index) => {
-      const sphere = new THREE.Mesh(sphereGeometry, primaryMaterial.clone());
+      const nodeColor = colorMapping[exp.color || 'blue'];
+      const material = new THREE.MeshStandardMaterial({ 
+        color: nodeColor, 
+        roughness: 0.3, 
+        metalness: 0.7,
+        emissive: nodeColor,
+        emissiveIntensity: 0.5
+      });
+
+      const sphere = new THREE.Mesh(sphereGeometry, material);
       const x = -totalWidth / 2 + index * stepX;
-      const y = index % 2 === 0 ? 0 : -1.5;
+      const y = index % 2 === 0 ? 0.5 : -1;
       const z = 0;
       sphere.position.set(x, y, z);
       
@@ -65,9 +77,9 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
       experienceMap.set(sphere, exp);
     });
 
-    // Create Lines
-    const lineMaterial = new THREE.LineBasicMaterial({ color: 0x404040, linewidth: 2 });
+    // Create Glowing Line
     const lineGeometry = new THREE.BufferGeometry().setFromPoints(points);
+    const lineMaterial = new THREE.LineBasicMaterial({ color: 0x00c8ff, linewidth: 2, transparent: true, opacity: 0.7 });
     const line = new THREE.Line(lineGeometry, lineMaterial);
     scene.add(line);
 
@@ -100,8 +112,16 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
     const animate = () => {
       const elapsedTime = clock.getElapsedTime();
 
-      // Update camera position slightly for subtle movement
-      camera.position.x = Math.sin(elapsedTime * 0.1) * 0.5;
+      // Subtle camera movement
+      camera.position.x = Math.sin(elapsedTime * 0.08) * 0.7;
+      camera.position.y = Math.cos(elapsedTime * 0.05) * 0.5 + 1;
+
+      // Pulsating spheres
+      spheres.forEach(sphere => {
+        const sphereMaterial = (sphere.material as THREE.MeshStandardMaterial);
+        sphereMaterial.emissiveIntensity = Math.sin(elapsedTime * 3 + sphere.position.x) * 0.5 + 1;
+      });
+
 
       // Raycasting
       raycaster.setFromCamera(mouse, camera);
@@ -110,28 +130,28 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
       if (intersects.length > 0) {
         if (intersected !== intersects[0].object) {
             if (intersected) {
-                (intersected as THREE.Mesh).material = primaryMaterial;
+              (intersected as THREE.Mesh).scale.set(1, 1, 1);
             }
             intersected = intersects[0].object;
-            (intersected as THREE.Mesh).material = hoverMaterial;
+            (intersected as THREE.Mesh).scale.set(1.3, 1.3, 1.3);
             
             const exp = experienceMap.get(intersected);
             if (exp) {
                 currentTooltip.style.display = 'block';
-                currentTooltip.textContent = exp.year.toString();
+                currentTooltip.innerHTML = `${exp.title} <br/> <span class="font-bold text-primary">${exp.keyMetric}</span>`;
             }
         }
 
         const screenPosition = intersects[0].point.clone().project(camera);
         const rect = renderer.domElement.getBoundingClientRect();
         currentTooltip.style.left = `${((screenPosition.x + 1) / 2) * rect.width + rect.left}px`;
-        currentTooltip.style.top = `${(-(screenPosition.y - 1) / 2) * rect.height + rect.top - 30}px`;
+        currentTooltip.style.top = `${(-(screenPosition.y - 1) / 2) * rect.height + rect.top - 40}px`;
         
         document.body.style.cursor = 'pointer';
 
       } else {
          if (intersected) {
-            (intersected as THREE.Mesh).material = primaryMaterial;
+            (intersected as THREE.Mesh).scale.set(1, 1, 1);
          }
          intersected = null;
          currentTooltip.style.display = 'none';
@@ -167,7 +187,7 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
   return (
     <div className='w-full h-full relative'>
         <div ref={mountRef} className="w-full h-full" />
-        <div ref={tooltipRef} className="absolute bg-black/70 text-white text-sm px-2 py-1 rounded-md pointer-events-none transform -translate-x-1/2" style={{ display: 'none' }}></div>
+        <div ref={tooltipRef} className="absolute bg-card/90 text-white text-sm text-center px-3 py-2 rounded-md pointer-events-none transform -translate-x-1/2" style={{ display: 'none' }}></div>
     </div>
   );
 };

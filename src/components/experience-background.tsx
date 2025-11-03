@@ -8,19 +8,20 @@ const ExperienceBackground = () => {
 
   useEffect(() => {
     if (!mountRef.current) return;
+    const currentMount = mountRef.current;
 
     // Scene
     const scene = new THREE.Scene();
 
     // Camera
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
     camera.position.z = 5;
 
     // Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    mountRef.current.appendChild(renderer.domElement);
+    currentMount.appendChild(renderer.domElement);
 
     // Particles
     const particlesCount = 7000;
@@ -34,10 +35,12 @@ const ExperienceBackground = () => {
     particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
     const particlesMaterial = new THREE.PointsMaterial({
-      color: '#ff4500', // A fiery orange/red color, different from home
-      size: 0.025,
+      color: 0x00c8ff, // Electric Blue
+      size: 0.015,
       sizeAttenuation: true,
       blending: THREE.AdditiveBlending,
+      transparent: true,
+      opacity: 0.7
     });
 
     const particles = new THREE.Points(particlesGeometry, particlesMaterial);
@@ -48,9 +51,10 @@ const ExperienceBackground = () => {
     const animate = () => {
       const elapsedTime = clock.getElapsedTime();
       
-      // Different rotation speeds
-      particles.rotation.y = -elapsedTime * 0.03;
-      particles.rotation.x = -elapsedTime * 0.04;
+      // Slower, more subtle rotation
+      particles.rotation.y = -elapsedTime * 0.02;
+      particles.rotation.x = -elapsedTime * 0.01;
+      particles.rotation.z = -elapsedTime * 0.015;
 
       renderer.render(scene, camera);
       requestAnimationFrame(animate);
@@ -59,8 +63,9 @@ const ExperienceBackground = () => {
 
     // Handle resize
     const handleResize = () => {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      camera.aspect = window.innerWidth / window.innerHeight;
+      if (!currentMount) return;
+      renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
+      camera.aspect = currentMount.clientWidth / currentMount.clientHeight;
       camera.updateProjectionMatrix();
     };
     window.addEventListener('resize', handleResize);
@@ -68,7 +73,9 @@ const ExperienceBackground = () => {
     // Cleanup
     return () => {
       window.removeEventListener('resize', handleResize);
-      mountRef.current?.removeChild(renderer.domElement);
+      if (currentMount && renderer.domElement) {
+        currentMount.removeChild(renderer.domElement);
+      }
     };
   }, []);
 

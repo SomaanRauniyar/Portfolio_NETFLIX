@@ -16,6 +16,8 @@ export interface Experience {
   description: string;
   details: string;
   imageId: string;
+  keyMetric: string;
+  color: 'blue' | 'gold' | 'green';
   links?: { label: string; url: string }[];
   media?: { type: 'image'; id: string }[];
   tags?: string[];
