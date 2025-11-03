@@ -49,9 +49,9 @@ export default function ExperiencePage() {
       <div className="relative overflow-hidden flex flex-col items-center justify-center py-24 min-h-[calc(100vh-10rem)]">
         {/* Background Collage */}
         <div className="absolute inset-0 w-full h-full z-0">
-          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-4 p-4 transform -rotate-12 scale-150">
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-4 p-4 transform -rotate-12 scale-150 opacity-20">
             {projectImages.map((image, index) => (
-              image && <div key={index} className="aspect-2/3 relative rounded-lg overflow-hidden opacity-30">
+              image && <div key={index} className="aspect-w-2 aspect-h-3 relative rounded-lg overflow-hidden">
                 <Image
                   src={image.imageUrl}
                   alt={image.description}
@@ -62,7 +62,7 @@ export default function ExperiencePage() {
               </div>
             ))}
              {projectImages.map((image, index) => (
-              image && <div key={`dup-${index}`} className="aspect-2/3 relative rounded-lg overflow-hidden opacity-30">
+              image && <div key={`dup-${index}`} className="aspect-w-2 aspect-h-3 relative rounded-lg overflow-hidden">
                 <Image
                   src={image.imageUrl}
                   alt={image.description}
