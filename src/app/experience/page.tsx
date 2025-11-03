@@ -53,7 +53,45 @@ export default function ExperiencePage() {
           <h3 className="font-headline text-2xl font-bold tracking-tight mb-4 text-white">
             Featured Roles & Companies
           </h3>
-          <ExperienceTimeline3D experiences={experiences} onNodeClick={() => {}} />
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: false,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-4">
+              {featuredExperiences.map((experience) => (
+                <CarouselItem
+                  key={experience.id}
+                  className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
+                >
+                  <ExperienceCard experience={experience} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
+            <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
+          </Carousel>
+        </div>
+
+        <div className="mt-16">
+          <Link href="/skills" className="block group">
+            <div className="relative p-8 rounded-lg overflow-hidden bg-card border hover:border-primary transition-all duration-300 transform hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/20">
+              <div className="flex flex-col md:flex-row items-center gap-8">
+                <Layers className="w-16 h-16 text-primary" />
+                <div className="text-center md:text-left">
+                  <h3 className="font-headline text-2xl font-bold">
+                    View My Full Tech Arsenal
+                  </h3>
+                  <p className="text-muted-foreground mt-2 max-w-lg">
+                    Explore my complete skillset, from machine learning frameworks to cloud and DevOps tools.
+                  </p>
+                </div>
+                <ArrowRight className="w-8 h-8 text-primary absolute top-4 right-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </div>
+            </div>
+          </Link>
         </div>
       </div>
     </div>
