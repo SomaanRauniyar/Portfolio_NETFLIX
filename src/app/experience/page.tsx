@@ -6,8 +6,6 @@ import Link from 'next/link';
 import { Calendar, ExternalLink, Paperclip } from 'lucide-react';
 
 import { experiences } from '@/lib/data';
-import ExperienceBackground from '@/components/experience-background';
-import { ExperienceTimeline3D } from '@/components/experience-timeline-3d';
 import type { Experience } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
@@ -19,6 +17,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { ExperienceTimeline } from '@/components/experience-timeline';
 
 export default function ExperiencePage() {
   const [selectedExperience, setSelectedExperience] =
@@ -42,24 +41,18 @@ export default function ExperiencePage() {
 
   return (
     <>
-      <div className="relative overflow-hidden h-[calc(100vh-10rem)]">
-        <div className="absolute inset-0 z-0 opacity-50">
-          <ExperienceBackground />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-background" />
-        </div>
-        <div className="relative z-10 container h-full flex flex-col justify-center items-center text-center">
-           <div className="mb-8">
-            <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl text-white/90">
+      <div className="relative overflow-x-auto overflow-y-hidden py-24 min-h-[calc(100vh-10rem)]">
+        <div className="container relative z-10 text-center mb-16">
+           <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl text-white/90">
                 THE DATA SCIENTIST'S PATH: 
                 <span className="block text-3xl text-primary/80 mt-2">Quantifiable Impact</span>
             </h1>
-            <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-              An interactive journey through my key milestones and achievements. Hover for stats, click for details.
+            <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
+              A chronological journey through my key milestones and achievements. Click any point for details.
             </p>
-          </div>
-          <div className="w-full h-[500px]">
-            <ExperienceTimeline3D experiences={experiences} onNodeClick={handleNodeClick} />
-          </div>
+        </div>
+        <div className="container mx-auto px-4 md:px-0">
+          <ExperienceTimeline experiences={experiences} onNodeClick={handleNodeClick} />
         </div>
       </div>
 
@@ -67,7 +60,7 @@ export default function ExperiencePage() {
         open={!!selectedExperience}
         onOpenChange={(isOpen) => !isOpen && handleCloseModal()}
       >
-        <DialogContent className="max-w-3xl h-[90vh] flex flex-col">
+        <DialogContent className="max-w-3xl h-[90vh] flex flex-col bg-card/90 backdrop-blur-sm">
           <DialogHeader>
             {selectedExperienceImage && (
               <div className="relative w-full h-64 rounded-t-lg overflow-hidden mb-4">
@@ -91,7 +84,7 @@ export default function ExperiencePage() {
               </div>
             )}
              {selectedExperience?.keyMetric && (
-                <div className="bg-primary/10 border border-primary/50 text-primary py-2 px-4 rounded-lg text-center font-bold font-headline text-lg mb-4">
+                <div className="bg-primary/20 border border-primary/50 text-primary py-2 px-4 rounded-lg text-center font-bold font-headline text-lg mb-4">
                     {selectedExperience.keyMetric}
                 </div>
              )}
