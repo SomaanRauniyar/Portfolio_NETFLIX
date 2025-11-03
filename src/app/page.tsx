@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Github } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import ThreeBackground from '@/components/three-background';
@@ -8,52 +7,43 @@ import ThreeBackground from '@/components/three-background';
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-       <div className="absolute inset-0 z-0">
-          <ThreeBackground />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent" />
-        </div>
-      <section className="relative w-full h-[90vh] min-h-[700px] flex items-end justify-start text-left overflow-hidden">
-        <div className="relative z-10 container px-4 md:px-6 pb-24 md:pb-32">
+      <div className="absolute inset-0 z-0">
+        <ThreeBackground />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent" />
+      </div>
+      <section className="relative w-full h-screen min-h-[700px] flex items-center justify-start text-left overflow-hidden">
+        <div className="container z-10 grid md:grid-cols-2 gap-8 items-center">
           <div className="max-w-2xl">
-            <h1 className="font-headline text-5xl font-bold tracking-wider sm:text-6xl md:text-7xl lg:text-8xl uppercase text-primary">
-              Data Scientist
+            <h1 className="font-headline text-5xl font-bold tracking-tighter sm:text-6xl md:text-7xl text-foreground">
+              Somaan Rauniyar: <br />
+              <span className="text-primary">Data | AI | Innovation</span>
             </h1>
-            <h2 className="font-headline text-3xl sm:text-4xl text-white tracking-wider mt-2">The Journey</h2>
-            <p className="mt-4 text-lg text-muted-foreground md:text-xl max-w-lg">
-              Exploring the frontiers of data, one project at a time. Discover my work, from machine learning models to interactive data visualizations.
-            </p>
+            <h2 className="mt-4 text-lg text-muted-foreground md:text-xl">
+              Bridging business analytics with advanced machine learning to
+              build and deploy scalable, real-world AI solutions.
+            </h2>
             <div className="mt-8">
               <Button asChild size="lg">
-                <Link href="/projects">
-                  Explore My Work
-                </Link>
+                <Link href="/projects">Start Binging My Work</Link>
               </Button>
             </div>
           </div>
+          <div className="relative w-full max-w-sm mx-auto md:max-w-md lg:max-w-lg justify-self-center">
+             <div className="aspect-square rounded-full overflow-hidden border-4 border-primary/50 shadow-2xl shadow-primary/20">
+                <Image
+                  src="https://picsum.photos/seed/somaan/600/600"
+                  alt="Somaan Rauniyar"
+                  width={600}
+                  height={600}
+                  className="object-cover"
+                  data-ai-hint="professional headshot"
+                  priority
+                />
+             </div>
+          </div>
         </div>
       </section>
-
-      <div className="container py-12 md:py-16 space-y-16 z-10">
-        <section id="github-archive">
-          <Link href="https://github.com/SomaanRauniyar" target="_blank" rel="noopener noreferrer" className="block group">
-            <div className="relative p-8 rounded-lg overflow-hidden bg-card border hover:border-primary transition-all duration-300 transform hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/20">
-              <div className="flex flex-col md:flex-row items-center gap-8">
-                <Github className="w-16 h-16 text-primary" />
-                <div className="text-center md:text-left">
-                  <h3 className="font-headline text-2xl font-bold">
-                    Explore My Code on GitHub
-                  </h3>
-                  <p className="text-muted-foreground mt-2 max-w-lg">
-                    Dive into my complete repository to see all my projects, contributions, and coding activity.
-                  </p>
-                </div>
-                <ArrowRight className="w-8 h-8 text-primary absolute top-4 right-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </div>
-            </div>
-          </Link>
-        </section>
-      </div>
     </div>
   );
 }
