@@ -113,6 +113,131 @@
       "description": "Certificate for quantitative techniques workshop",
       "imageUrl": "https://images.unsplash.com/photo-1570823903328-323fa60a1697?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMGNlcnRpZmljYXRlfGVufDB8fHx8MTc2MjIyMTQ1MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "workshop certificate"
+    },
+    {
+      "id": "skill-scikit-learn",
+      "imageUrl": "https://images.unsplash.com/photo-1495592822108-9e6261896da8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYWNoaW5lJTIwbGVhcm5pbmd8ZW58MHx8fHwxNzYyMTM1NjY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "machine learning"
+    },
+    {
+      "id": "skill-tensorflow",
+      "imageUrl": "https://images.unsplash.com/photo-1639322537231-2f206e06af84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2MjA5OTM0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neural network"
+    },
+    {
+      "id": "skill-pytorch",
+      "imageUrl": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkZWVwJTIwbGVhcm5pbmd8ZW58MHx8fHwxNzYyMjEwOTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "deep learning"
+    },
+    {
+      "id": "skill-deep-learning",
+      "imageUrl": "https://images.unsplash.com/photo-1674027444454-97b822a997b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxBSSUyMGJyYWlufGVufDB8fHx8MTc2MjE1MjgzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "AI brain"
+    },
+    {
+      "id": "skill-nlp",
+      "imageUrl": "https://images.unsplash.com/photo-1673515334893-2c20c91d0e93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsYW5ndWFnZSUyMHByb2Nlc3Npbmd8ZW58MHx8fHwxNzYyMjEwOTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "language processing"
+    },
+    {
+      "id": "skill-langchain",
+      "imageUrl": "https://images.unsplash.com/photo-1526466544063-8eefafdb4830?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxBSSUyMGNoYWlufGVufDB8fHx8MTc2MjIxMDk3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "AI chain"
+    },
+    {
+      "id": "skill-gemini-ai",
+      "imageUrl": "https://images.unsplash.com/photo-1708281789753-a414433ea272?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2VtaW5pJTIwY29uc3RlbGxhdGlvbnxlbnwwfHx8fDE3NjIyMTA5NzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gemini constellation"
+    },
+    {
+      "id": "skill-rag",
+      "imageUrl": "https://images.unsplash.com/photo-1658674589727-1d61ca0cf83b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkb2N1bWVudCUyMHNlYXJjaHxlbnwwfHx8fDE3NjIyMDc4NjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "document search"
+    },
+    {
+      "id": "skill-prompt-eng",
+      "imageUrl": "https://images.unsplash.com/photo-1617609277590-ec2d145ca13b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2RlJTIwcHJvbXB0fGVufDB8fHx8MTc2MjIxMDk3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "code prompt"
+    },
+    {
+      "id": "skill-groq",
+      "imageUrl": "https://images.unsplash.com/photo-1744907777801-97425dc8ef5a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGNoaXB8ZW58MHx8fHwxNzYyMjEwOTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract chip"
+    },
+    {
+      "id": "skill-cohere",
+      "imageUrl": "https://images.unsplash.com/photo-1651488829517-95af02975dd5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMHdhdmVzfGVufDB8fHx8MTc2MjE4NTAyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract waves"
+    },
+    {
+      "id": "skill-docker",
+      "imageUrl": "https://images.unsplash.com/photo-1601897690942-bcacbad33e55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzaGlwcGluZyUyMGNvbnRhaW5lcnN8ZW58MHx8fHwxNzYyMjEwOTc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shipping containers"
+    },
+    {
+      "id": "skill-kubernetes",
+      "imageUrl": "https://images.unsplash.com/photo-1630873708479-ac7ddcb1389a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzaGlwJTIwaGVsbXxlbnwwfHx8fDE3NjIyMTA5NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ship helm"
+    },
+    {
+      "id": "skill-aws",
+      "imageUrl": "https://images.unsplash.com/photo-1667984550707-bf0beecaa082?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjbG91ZCUyMHNlcnZlcnN8ZW58MHx8fHwxNzYyMTYyNTMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cloud servers"
+    },
+    {
+      "id": "skill-gcp",
+      "imageUrl": "https://images.unsplash.com/photo-1571786256017-aee7a0c009b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkYXRhJTIwY2VudGVyfGVufDB8fHx8MTc2MjIwOTQ5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data center"
+    },
+    {
+      "id": "skill-citrix",
+      "imageUrl": "https://images.unsplash.com/photo-1739392254048-bbbfe22b902e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx2aXJ0dWFsJTIwZGVza3RvcHxlbnwwfHx8fDE3NjIyMTA5NzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "virtual desktop"
+    },
+    {
+      "id": "skill-cicd",
+      "imageUrl": "https://images.unsplash.com/photo-1505695715220-3a366d958259?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhdXRvbWF0aW9uJTIwcGlwZWxpbmV8ZW58MHx8fHwxNzYyMjEwOTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "automation pipeline"
+    },
+    {
+      "id": "skill-render",
+      "imageUrl": "https://images.unsplash.com/photo-1760847669234-ba0781c65aef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjbG91ZCUyMGRlcGxveW1lbnR8ZW58MHx8fHwxNzYyMjEwOTc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cloud deployment"
+    },
+    {
+      "id": "skill-power-bi",
+      "imageUrl": "https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGRhc2hib2FyZHxlbnwwfHx8fDE3NjIxMzcxMTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business dashboard"
+    },
+    {
+      "id": "skill-data-storytelling",
+      "imageUrl": "https://images.unsplash.com/photo-1740908900846-4bbd4f22c975?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXRhJTIwbmFycmF0aXZlfGVufDB8fHx8MTc2MjIxMDk3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data narrative"
+    },
+    {
+      "id": "skill-python",
+      "imageUrl": "https://images.unsplash.com/photo-1624953587687-daf255b6b80a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxweXRob24lMjBjb2RlfGVufDB8fHx8MTc2MjIxMDk3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "python code"
+    },
+    {
+      "id": "skill-javascript",
+      "imageUrl": "https://images.unsplash.com/photo-1687603921109-46401b201195?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxqYXZhc2NyaXB0JTIwY29kZXxlbnwwfHx8fDE3NjIxODM2MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "javascript code"
+    },
+    {
+      "id": "skill-sql",
+      "imageUrl": "https://images.unsplash.com/photo-1649451844931-57e22fc82de3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkYXRhYmFzZSUyMHF1ZXJ5fGVufDB8fHx8MTc2MjIxMDk3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "database query"
+    },
+    {
+      "id": "skill-git",
+      "imageUrl": "https://images.unsplash.com/photo-1760087616415-62270db23966?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2ZXJzaW9uJTIwY29udHJvbHxlbnwwfHx8fDE3NjIyMTA5NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "version control"
+    },
+    {
+      "id": "skill-jira",
+      "imageUrl": "https://images.unsplash.com/photo-1678846851718-2a12c21903a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwcm9qZWN0JTIwYm9hcmR8ZW58MHx8fHwxNzYyMjEwOTc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "project board"
     }
   ]
 }
