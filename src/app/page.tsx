@@ -1,49 +1,79 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
-import ThreeBackground from '@/components/three-background';
+import { ProjectCarousel } from '@/components/project-carousel';
+import { projects, experiences } from '@/lib/data';
+import { ExperienceCard } from '@/components/experience-card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <div className="absolute inset-0 z-0">
-        <ThreeBackground />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent" />
-      </div>
       <section className="relative w-full h-screen min-h-[700px] flex items-center justify-start text-left overflow-hidden">
+        <Image
+          src="https://picsum.photos/seed/joker/1920/1080"
+          alt="Cinematic background"
+          fill
+          className="object-cover -z-10"
+          data-ai-hint="dark cinematic"
+          priority
+        />
+        <div className="absolute inset-0 bg-black/60 z-0" />
         <div className="container z-10 grid md:grid-cols-2 gap-8 items-center">
           <div className="max-w-2xl">
             <h1 className="font-headline text-5xl font-bold tracking-tighter sm:text-6xl md:text-7xl text-foreground">
-              Somaan Rauniyar: <br />
-              <span className="text-primary">Data | AI | Innovation</span>
+              CRAFTING DIGITAL WORLDS
             </h1>
-            <h2 className="mt-4 text-lg text-muted-foreground md:text-xl">
-              Bridging business analytics with advanced machine learning to
-              build and deploy scalable, real-world AI solutions.
-            </h2>
+            <p className="mt-4 text-lg text-muted-foreground md:text-xl">
+              Award-winning Data Scientist and AI specialist. I transform
+              complex data into intuitive and engaging experiences that captivate
+              and inspire.
+            </p>
             <div className="mt-8">
-              <Button asChild size="lg">
-                <Link href="/projects">Start Binging My Work</Link>
+              <Button asChild size="lg" className="bg-red-600 hover:bg-red-700 text-white">
+                <Link href="/projects">VIEW MY WORK</Link>
               </Button>
             </div>
           </div>
-          <div className="relative w-full max-w-sm mx-auto md:max-w-md lg:max-w-lg justify-self-center">
-             <div className="aspect-square rounded-full overflow-hidden border-4 border-primary/50 shadow-2xl shadow-primary/20">
-                <Image
-                  src="https://picsum.photos/seed/somaan/600/600"
-                  alt="Somaan Rauniyar"
-                  width={600}
-                  height={600}
-                  className="object-cover"
-                  data-ai-hint="professional headshot"
-                  priority
-                />
-             </div>
-          </div>
         </div>
       </section>
+
+      <div className="container py-12 md:py-24 space-y-16">
+        <ProjectCarousel projects={projects} title="Projects" />
+
+        <div>
+          <h3 className="font-headline text-2xl font-bold tracking-tight mb-4 text-white">Experience</h3>
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: false,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-4">
+              {experiences.map((experience) => (
+                <CarouselItem
+                  key={experience.id}
+                  className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
+                >
+                  <ExperienceCard experience={experience} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
+            <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
+          </Carousel>
+        </div>
+      </div>
     </div>
   );
 }

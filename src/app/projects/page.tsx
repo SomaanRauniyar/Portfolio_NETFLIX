@@ -4,6 +4,9 @@ import { Github, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ProjectsPage() {
+  const deployedProjects = projects.filter(p => p.liveUrl && p.liveUrl !== '#');
+  const hackathonProjects = projects.filter(p => p.tags.includes('Hackathon'));
+
   return (
     <div className="container py-12 md:py-24 space-y-16">
       <div className="text-left mb-4">
@@ -15,9 +18,8 @@ export default function ProjectsPage() {
         </p>
       </div>
 
-      <ProjectCarousel projects={projects} title="All Projects" />
-      <ProjectCarousel projects={projects.filter(p => p.tags.includes('Python'))} title="Python & Machine Learning" />
-      <ProjectCarousel projects={projects.filter(p => p.tags.includes('NLP'))} title="Natural Language Processing" />
+      <ProjectCarousel projects={deployedProjects} title="Deployed & Core Competency" />
+      <ProjectCarousel projects={hackathonProjects} title="Hackathons & Innovations" />
 
 
       <div className="mt-16">

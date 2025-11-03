@@ -18,7 +18,6 @@ import {
 } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ExperienceTimeline3D } from '@/components/experience-timeline-3d';
-import { projects } from '@/lib/data';
 
 export default function ExperiencePage() {
   const [selectedExperience, setSelectedExperience] =
