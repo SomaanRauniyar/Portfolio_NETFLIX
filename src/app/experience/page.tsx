@@ -2,22 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
 import { Button } from '@/components/ui/button';
 import { ExperienceCard } from '@/components/experience-card';
-import { experiences }from '@/lib/data';
-import { skills } from '@/lib/skills';
-import { SkillCard } from '@/components/skill-card';
+import { experiences } from '@/lib/data';
 import { ArrowRight, Layers } from 'lucide-react';
 
 export default function ExperiencePage() {
-  const featuredExperiences = experiences.filter(exp => ['exp-hdfc', 'exp-tgbh', 'exp-hackrush'].includes(exp.id));
+  const featuredExperiences = experiences.filter(exp => ['exp-hdfc', 'exp-tgbh', 'exp-hackrush', 'exp-aerospanza'].includes(exp.id));
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -50,29 +41,14 @@ export default function ExperiencePage() {
 
       <div className="container py-12 md:py-24 space-y-16">
         <div>
-          <h3 className="font-headline text-2xl font-bold tracking-tight mb-4 text-white">
+          <h3 className="font-headline text-2xl font-bold tracking-tight mb-8 text-white">
             Featured Roles & Companies
           </h3>
-          <Carousel
-            opts={{
-              align: 'start',
-              loop: false,
-            }}
-            className="w-full"
-          >
-            <CarouselContent className="-ml-4">
-              {featuredExperiences.map((experience) => (
-                <CarouselItem
-                  key={experience.id}
-                  className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
-                >
-                  <ExperienceCard experience={experience} />
-                </CarouselItem>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-12">
+             {featuredExperiences.map((experience) => (
+                <ExperienceCard key={experience.id} experience={experience} />
               ))}
-            </CarouselContent>
-            <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
-            <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
-          </Carousel>
+          </div>
         </div>
 
         <div className="mt-16">
