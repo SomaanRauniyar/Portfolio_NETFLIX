@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Github, ArrowUpRight, PlayCircle } from 'lucide-react';
+import { Github, PlayCircle } from 'lucide-react';
 import type { Project } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
+import { Card } from './ui/card';
 
 interface ProjectCardProps {
   project: Project;

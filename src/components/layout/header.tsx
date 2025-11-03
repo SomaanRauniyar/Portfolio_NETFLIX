@@ -14,7 +14,6 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
   { href: '/experience', label: 'Experience' },
-  { href: '/datainsight', label: 'DataInsight Pro' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/hobbies', label: 'Hobbies' },
   { href: '/contact', label: 'Contact' },

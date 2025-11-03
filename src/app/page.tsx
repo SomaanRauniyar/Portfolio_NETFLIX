@@ -3,11 +3,7 @@ import Image from 'next/image';
 import { ArrowRight, Github } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { ProjectCarousel } from '@/components/project-carousel';
-import { projects } from '@/lib/data';
 import ThreeBackground from '@/components/three-background';
-
-const featuredProjects = projects;
 
 export default function Home() {
   return (
@@ -39,13 +35,6 @@ export default function Home() {
       </section>
 
       <div className="container py-12 md:py-16 space-y-16 z-10">
-        <section id="featured-projects">
-          <h2 className="font-headline text-3xl font-bold tracking-tight mb-4 text-white">
-            Featured Projects
-          </h2>
-          <ProjectCarousel projects={featuredProjects} />
-        </section>
-
         <section id="github-archive">
           <Link href="https://github.com/SomaanRauniyar" target="_blank" rel="noopener noreferrer" className="block group">
             <div className="relative p-8 rounded-lg overflow-hidden bg-card border hover:border-primary transition-all duration-300 transform hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/20">

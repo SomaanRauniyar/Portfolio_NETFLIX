@@ -2,6 +2,15 @@ import type { Project, Experience } from './types';
 
 export const projects: Project[] = [
   {
+    id: 'proj-5',
+    title: 'DataInsight Pro',
+    description: 'An LLM-powered business analyst for summarizing public datasets. Previously a standalone page, now integrated here.',
+    imageId: 'project-datainsight-pro',
+    githubUrl: 'https://github.com/SomaanRauniyar',
+    liveUrl: 'https://frontend-latestversion2.onrender.com/#upload-data',
+    tags: ['GenAI', 'Next.js', 'LLM', 'Vercel'],
+  },
+  {
     id: 'proj-1',
     title: 'Predictive Analytics Dashboard',
     description: 'An interactive dashboard for visualizing sales data and predicting future trends using time-series forecasting models.',
