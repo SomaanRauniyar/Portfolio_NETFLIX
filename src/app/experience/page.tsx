@@ -14,7 +14,7 @@ import { ExperienceCard } from '@/components/experience-card';
 import { experiences }from '@/lib/data';
 import { skills } from '@/lib/skills';
 import { SkillCard } from '@/components/skill-card';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Layers } from 'lucide-react';
 
 export default function ExperiencePage() {
   const featuredExperiences = experiences.filter(exp => ['exp-hdfc', 'exp-tgbh', 'exp-hackrush'].includes(exp.id));
