@@ -17,7 +17,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { ExperienceTimeline } from '@/components/experience-timeline';
+import { ExperienceTimeline3D } from '@/components/experience-timeline-3d';
 import { projects } from '@/lib/data';
 
 export default function ExperiencePage() {
@@ -40,42 +40,9 @@ export default function ExperiencePage() {
     data: PlaceHolderImages.find((p) => p.id === m.id),
   }));
 
-  const backgroundProjects = projects.slice(0, 5);
-  const projectImages = backgroundProjects.map(p => PlaceHolderImages.find(img => img.id === p.imageId)).filter(Boolean);
-
-
   return (
     <>
-      <div className="relative overflow-hidden flex flex-col items-center justify-center py-24 min-h-[calc(100vh-10rem)]">
-        {/* Background Collage */}
-        <div className="absolute inset-0 w-full h-full z-0">
-          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-4 p-4 transform -rotate-12 scale-150 opacity-20">
-            {projectImages.map((image, index) => (
-              image && <div key={index} className="aspect-w-2 aspect-h-3 relative rounded-lg overflow-hidden">
-                <Image
-                  src={image.imageUrl}
-                  alt={image.description}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={image.imageHint}
-                />
-              </div>
-            ))}
-             {projectImages.map((image, index) => (
-              image && <div key={`dup-${index}`} className="aspect-w-2 aspect-h-3 relative rounded-lg overflow-hidden">
-                <Image
-                  src={image.imageUrl}
-                  alt={image.description}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={image.imageHint}
-                />
-              </div>
-            ))}
-          </div>
-          <div className="absolute inset-0 bg-background/90"></div>
-        </div>
-        
+      <div className="relative overflow-hidden flex flex-col items-center justify-center pt-24 pb-12 min-h-screen">
         <div className="container relative z-10 text-center mb-16">
           <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl text-white/90">
             THE DATA SCIENTIST'S PATH:
@@ -85,8 +52,8 @@ export default function ExperiencePage() {
             A chronological journey through my key milestones and achievements. Click any point for details.
           </p>
         </div>
-        <div className="container mx-auto px-4 md:px-0 relative z-10 w-full">
-          <ExperienceTimeline experiences={experiences} onNodeClick={handleNodeClick} />
+        <div className="w-full h-[50vh] container mx-auto px-4 md:px-0 relative z-10">
+          <ExperienceTimeline3D experiences={experiences} onNodeClick={handleNodeClick} />
         </div>
       </div>
 

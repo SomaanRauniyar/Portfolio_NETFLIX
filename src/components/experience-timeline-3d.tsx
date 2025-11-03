@@ -26,6 +26,7 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
 
     // Scene
     const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0a0a);
 
     // Camera
     const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
@@ -43,6 +44,11 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
     const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
     directionalLight.position.set(5, 5, 10);
     scene.add(directionalLight);
+    
+    const pointLight = new THREE.PointLight(0xffffff, 1);
+    pointLight.position.set(0, 2, 5);
+    scene.add(pointLight);
+
 
     // Create Spheres and Lines
     const sphereGeometry = new THREE.SphereGeometry(0.35, 32, 32);
@@ -53,8 +59,10 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
 
     const totalWidth = 14;
     const stepX = totalWidth / (experiences.length - 1);
+    const sortedExperiences = [...experiences].sort((a, b) => new Date(a.duration.split('–')[0].trim()).getFullYear() - new Date(b.duration.split('–')[0].trim()).getFullYear());
 
-    experiences.forEach((exp, index) => {
+
+    sortedExperiences.forEach((exp, index) => {
       const nodeColor = colorMapping[exp.color || 'blue'];
       const material = new THREE.MeshStandardMaterial({ 
         color: nodeColor, 
@@ -66,7 +74,7 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
 
       const sphere = new THREE.Mesh(sphereGeometry, material);
       const x = -totalWidth / 2 + index * stepX;
-      const y = index % 2 === 0 ? 0.5 : -1;
+      const y = index % 2 === 0 ? 1 : -1;
       const z = 0;
       sphere.position.set(x, y, z);
       
@@ -78,10 +86,37 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
     });
 
     // Create Glowing Line
-    const lineGeometry = new THREE.BufferGeometry().setFromPoints(points);
-    const lineMaterial = new THREE.LineBasicMaterial({ color: 0x00c8ff, linewidth: 2, transparent: true, opacity: 0.7 });
-    const line = new THREE.Line(lineGeometry, lineMaterial);
-    scene.add(line);
+    const lineMaterial = new THREE.LineBasicMaterial({ color: 0x00c8ff, linewidth: 2 });
+    const tubeGeometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 64, 0.03, 8, false);
+    const tubeMaterial = new THREE.MeshBasicMaterial({
+        color: 0x00c8ff,
+        transparent: true,
+        opacity: 0.7,
+        side: THREE.DoubleSide
+    });
+    const tube = new THREE.Mesh(tubeGeometry, tubeMaterial);
+    scene.add(tube);
+    
+
+    // Particles for background
+    const particlesCount = 5000;
+    const positions = new Float32Array(particlesCount * 3);
+    for (let i = 0; i < particlesCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 30;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 20 - 10;
+    }
+    const particlesGeometry = new THREE.BufferGeometry();
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const particlesMaterial = new THREE.PointsMaterial({
+        color: 0x4d4d4d,
+        size: 0.02,
+        sizeAttenuation: true,
+        blending: THREE.AdditiveBlending,
+    });
+    const particleSystem = new THREE.Points(particlesGeometry, particlesMaterial);
+    scene.add(particleSystem);
+
 
     // Raycaster for interactivity
     const raycaster = new THREE.Raycaster();
@@ -115,12 +150,16 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
       // Subtle camera movement
       camera.position.x = Math.sin(elapsedTime * 0.08) * 0.7;
       camera.position.y = Math.cos(elapsedTime * 0.05) * 0.5 + 1;
+      camera.lookAt(0,0,0);
 
       // Pulsating spheres
       spheres.forEach(sphere => {
         const sphereMaterial = (sphere.material as THREE.MeshStandardMaterial);
         sphereMaterial.emissiveIntensity = Math.sin(elapsedTime * 3 + sphere.position.x) * 0.5 + 1;
       });
+
+      // Animate background particles
+      particleSystem.rotation.y = elapsedTime * 0.01;
 
 
       // Raycasting
@@ -133,7 +172,7 @@ export const ExperienceTimeline3D = ({ experiences, onNodeClick }: ExperienceTim
               (intersected as THREE.Mesh).scale.set(1, 1, 1);
             }
             intersected = intersects[0].object;
-            (intersected as THREE.Mesh).scale.set(1.3, 1.3, 1.3);
+            (intersected as THREE.Mesh).scale.set(1.4, 1.4, 1.4);
             
             const exp = experienceMap.get(intersected);
             if (exp) {
