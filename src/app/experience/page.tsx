@@ -1,6 +1,6 @@
-import { ExperienceTimeline } from '@/components/experience-timeline';
 import { experiences } from '@/lib/data';
 import ExperienceBackground from '@/components/experience-background';
+import { ExperienceCarousel } from '@/components/experience-carousel';
 
 export default function ExperiencePage() {
   return (
@@ -19,7 +19,7 @@ export default function ExperiencePage() {
           </p>
         </div>
         
-        <ExperienceTimeline experiences={experiences} />
+        <ExperienceCarousel experiences={experiences} />
       </div>
     </div>
   );
