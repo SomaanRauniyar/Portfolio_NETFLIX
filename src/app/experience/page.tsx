@@ -41,7 +41,7 @@ export default function ExperiencePage() {
 
   return (
     <>
-      <div className="relative overflow-x-auto overflow-y-hidden py-24 min-h-[calc(100vh-10rem)]">
+      <div className="relative overflow-x-auto overflow-y-hidden py-24 min-h-[calc(100vh-10rem)] no-scrollbar">
         <div className="container relative z-10 text-center mb-16">
            <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl text-white/90">
                 THE DATA SCIENTIST'S PATH: 
