@@ -31,14 +31,22 @@ export function ExperienceDetail({
   isOpen,
   onOpenChange,
 }: ExperienceDetailProps) {
-  const primaryImage = PlaceHolderImages.find((p) => p.id === experience.imageId);
-  const mediaImages = experience.media
-    ? experience.media
-        .map(item => PlaceHolderImages.find(p => p.id === item.id))
-        .filter(Boolean)
-    : [];
+  // Correctly find all images associated with the experience
+  const mediaImageIds = experience.media?.map(m => m.id) || [];
+  const allImageIds = [experience.imageId, ...mediaImageIds];
+  const allImages = PlaceHolderImages.filter(p => allImageIds.includes(p.id));
 
-  const allImages = primaryImage ? [primaryImage, ...mediaImages] : mediaImages;
+  // Ensure unique images and preserve order from data.ts
+  const uniqueImages = allImageIds
+    .map(id => allImages.find(img => img.id === id))
+    .filter((img): img is NonNullable<typeof img> => !!img)
+    .reduce((acc, current) => {
+      if (!acc.find(item => item.id === current.id)) {
+        acc.push(current);
+      }
+      return acc;
+    }, [] as typeof allImages);
+
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -47,7 +55,7 @@ export function ExperienceDetail({
             <div className="relative h-64 md:h-full min-h-[300px]">
                 <Carousel className="w-full h-full">
                 <CarouselContent className='h-full'>
-                    {allImages.map((image, index) => (
+                    {uniqueImages.map((image, index) => (
                     image && <CarouselItem key={index} className='h-full'>
                         <div className="relative w-full h-full">
                         <Image
@@ -61,7 +69,7 @@ export function ExperienceDetail({
                     </CarouselItem>
                     ))}
                 </CarouselContent>
-                {allImages.length > 1 && (
+                {uniqueImages.length > 1 && (
                     <>
                         <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
                         <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
