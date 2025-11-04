@@ -43,9 +43,9 @@ export function ExperienceDetail({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl bg-card border-border text-foreground p-0">
-        <div className="grid md:grid-cols-2">
-            <div className="relative h-64 md:h-full min-h-[300px]">
+      <DialogContent className="max-w-4xl bg-card border-border text-foreground p-0">
+        <div className="grid md:grid-cols-10">
+            <div className="relative md:col-span-4 h-64 md:h-full min-h-[300px]">
                 <Carousel className="w-full h-full">
                 <CarouselContent className='h-full'>
                     {uniqueImages.map((image, index) => (
@@ -71,14 +71,17 @@ export function ExperienceDetail({
                 </Carousel>
             </div>
 
-            <div className="flex flex-col p-6">
+            <div className="md:col-span-6 flex flex-col p-6">
                 <DialogHeader>
                     <DialogTitle className="font-headline text-2xl text-primary">{experience.title}</DialogTitle>
                     <p className="text-sm text-muted-foreground">{experience.duration}</p>
                 </DialogHeader>
 
-                {/* This div will now correctly render the HTML from the 'details' string. */}
-                <div className="my-4 text-sm text-foreground overflow-y-auto max-h-[200px] pr-2" dangerouslySetInnerHTML={{ __html: experience.details }} />
+                <div className="my-4 text-base font-bold text-accent uppercase tracking-wider">
+                  {experience.keyMetric}
+                </div>
+
+                <div className="my-4 text-sm text-foreground overflow-y-auto max-h-[250px] pr-2 prose prose-invert prose-sm" dangerouslySetInnerHTML={{ __html: experience.details }} />
                 
                 <div className="mt-auto pt-4 border-t border-border">
                     {experience.tags && (
