@@ -31,7 +31,7 @@ export function ExperienceDetail({
   isOpen,
   onOpenChange,
 }: ExperienceDetailProps) {
-  // Correctly get all image objects associated with the experience.
+  // Correctly and robustly get all unique image objects for the carousel.
   const allImageIds = [experience.imageId, ...(experience.media?.map(m => m.id) || [])];
   const uniqueImages: ImagePlaceholder[] = Array.from(new Set(allImageIds))
     .map(id => PlaceHolderImages.find(img => img.id === id))
