@@ -31,11 +31,11 @@ export function ExperienceDetail({
   isOpen,
   onOpenChange,
 }: ExperienceDetailProps) {
-  // Get the IDs for the main image and all media images
+  // Correctly get all image IDs associated with the experience.
   const mediaImageIds = experience.media?.map(m => m.id) || [];
   const allImageIds = [experience.imageId, ...mediaImageIds];
 
-  // Create a unique, ordered list of image objects from PlaceHolderImages
+  // Create a unique, ordered list of image objects by finding them in PlaceHolderImages.
   const uniqueImages = Array.from(new Set(allImageIds))
     .map(id => PlaceHolderImages.find(img => img.id === id))
     .filter((img): img is NonNullable<typeof img> => !!img);
@@ -64,8 +64,8 @@ export function ExperienceDetail({
                 </CarouselContent>
                 {uniqueImages.length > 1 && (
                     <>
-                        <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
-                        <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
+                        <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 z-10" />
+                        <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 z-10" />
                     </>
                 )}
                 </Carousel>
@@ -77,6 +77,7 @@ export function ExperienceDetail({
                     <p className="text-sm text-muted-foreground">{experience.duration}</p>
                 </DialogHeader>
 
+                {/* This div will now correctly render the HTML from the 'details' string. */}
                 <div className="my-4 text-sm text-foreground overflow-y-auto max-h-[200px] pr-2" dangerouslySetInnerHTML={{ __html: experience.details }} />
                 
                 <div className="mt-auto pt-4 border-t border-border">
