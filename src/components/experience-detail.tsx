@@ -31,21 +31,14 @@ export function ExperienceDetail({
   isOpen,
   onOpenChange,
 }: ExperienceDetailProps) {
-  // Correctly find all images associated with the experience
+  // Get the IDs for the main image and all media images
   const mediaImageIds = experience.media?.map(m => m.id) || [];
   const allImageIds = [experience.imageId, ...mediaImageIds];
-  const allImages = PlaceHolderImages.filter(p => allImageIds.includes(p.id));
 
-  // Ensure unique images and preserve order from data.ts
-  const uniqueImages = allImageIds
-    .map(id => allImages.find(img => img.id === id))
-    .filter((img): img is NonNullable<typeof img> => !!img)
-    .reduce((acc, current) => {
-      if (!acc.find(item => item.id === current.id)) {
-        acc.push(current);
-      }
-      return acc;
-    }, [] as typeof allImages);
+  // Create a unique, ordered list of image objects from PlaceHolderImages
+  const uniqueImages = Array.from(new Set(allImageIds))
+    .map(id => PlaceHolderImages.find(img => img.id === id))
+    .filter((img): img is NonNullable<typeof img> => !!img);
 
 
   return (
@@ -56,7 +49,7 @@ export function ExperienceDetail({
                 <Carousel className="w-full h-full">
                 <CarouselContent className='h-full'>
                     {uniqueImages.map((image, index) => (
-                    image && <CarouselItem key={index} className='h-full'>
+                    <CarouselItem key={index} className='h-full'>
                         <div className="relative w-full h-full">
                         <Image
                             src={image.imageUrl}
@@ -102,6 +95,7 @@ export function ExperienceDetail({
                                 <ExternalLink className="mr-2 h-4 w-4" />
                                 {link.label}
                                 </Link>
+
                             </Button>
                             ))}
                         </div>
