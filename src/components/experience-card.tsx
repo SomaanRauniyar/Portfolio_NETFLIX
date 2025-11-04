@@ -53,18 +53,19 @@ export function ExperienceCard({ experience, onCardClick }: ExperienceCardProps)
 
   return (
     <div 
-        className="relative cursor-pointer"
+        className="relative cursor-pointer aspect-[2/3]"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onClick={handleCardClick}
     >
         <motion.div
-            className="absolute -inset-4 z-20"
+            className="absolute inset-0 z-20"
             animate={{ scale: isHovered ? 1.2 : 1 }}
             transition={{ duration: 0.3 }}
+            style={{ transformOrigin: 'center' }}
         >
             <Card className="relative group/card flex flex-col h-full bg-card overflow-hidden border-2 border-transparent hover:border-primary transition-colors duration-300 shadow-lg">
-              <div className="relative aspect-video overflow-hidden">
+              <div className="relative w-full h-full overflow-hidden">
                 <AnimatePresence>
                   {allImages.map((image, index) =>
                     currentMediaIndex === index && image ? (
@@ -90,7 +91,7 @@ export function ExperienceCard({ experience, onCardClick }: ExperienceCardProps)
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
               </div>
 
-              <div className="p-4 flex flex-col justify-between flex-grow bg-card">
+              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent">
                 <div>
                   <h3 className="font-headline text-md font-bold text-white truncate">{experience.title}</h3>
                   <p className="text-xs text-muted-foreground mt-1">{experience.duration}</p>
@@ -101,20 +102,6 @@ export function ExperienceCard({ experience, onCardClick }: ExperienceCardProps)
               </div>
             </Card>
         </motion.div>
-
-        {/* Placeholder for layout spacing */}
-        <Card className="flex flex-col h-full bg-card overflow-hidden invisible">
-            <div className="relative aspect-video"></div>
-            <div className="p-4 flex flex-col justify-between flex-grow">
-                <div>
-                  <h3 className="font-headline text-md font-bold truncate">{experience.title}</h3>
-                  <p className="text-xs mt-1">{experience.duration}</p>
-                </div>
-                <div className="mt-2">
-                    <p className="text-sm font-bold">{experience.keyMetric}</p>
-                </div>
-            </div>
-        </Card>
     </div>
   );
 }

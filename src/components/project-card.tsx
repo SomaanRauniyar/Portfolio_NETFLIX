@@ -25,9 +25,9 @@ export function ProjectCard({ project, onCardClick }: ProjectCardProps) {
 
   return (
     <div className="project-card-container" onClick={handleCardClick}>
-        <Card className="relative group/card flex flex-col h-full bg-card overflow-hidden border-transparent">
+        <Card className="relative group/card flex flex-col h-full bg-card overflow-hidden border-transparent aspect-[2/3]">
             {image && (
-            <div className="relative aspect-video overflow-hidden">
+            <div className="absolute inset-0 overflow-hidden">
                 <Image
                 src={image.imageUrl}
                 alt={project.title}
