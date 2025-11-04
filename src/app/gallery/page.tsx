@@ -48,9 +48,7 @@ export default function GalleryPage() {
               className="object-cover transition-transform duration-300 group-hover:scale-110"
               data-ai-hint={image.imageHint}
             />
-            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <p className="text-white text-center p-2">{image.description}</p>
-            </div>
+            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
         ))}
       </div>
