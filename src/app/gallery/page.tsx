@@ -7,6 +7,8 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 // Define which images to show in the gallery
 const galleryImageIds = [
   'exp-tgbh-team',
+  'exp-tgbh-certificate',
+  'exp-tgbh-slide',
   'exp-hdfc-letter',
   'exp-hackrush-cert',
   'exp-aerospanza-award',

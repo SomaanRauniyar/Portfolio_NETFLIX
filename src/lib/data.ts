@@ -113,7 +113,7 @@ export const experiences: Experience[] = [
         imageId: 'exp-tgbh-team',
         tags: ['Behavioral Analytics', 'Anomaly Detection', 'Ethical AI'],
         color: 'gold',
-        media: [{ type: 'image', id: 'exp-tgbh-team' }, { type: 'image', id: 'exp-tgbh-certificate' }],
+        media: [{ type: 'image', id: 'exp-tgbh-team' }, { type: 'image', id: 'exp-tgbh-certificate' }, { type: 'image', id: 'exp-tgbh-slide' }],
     },
     {
         id: 'exp-hdfc',

@@ -45,13 +45,13 @@
     {
       "id": "exp-srm-campus",
       "description": "A wide shot of a university campus",
-      "imageUrl": "https://images.unsplash.com/photo-1591192633074-6965ca790522?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb2xsZWdlJTIwY2FtcHVzfGVufDB8fHx8MTc2MjE3MTExM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1591192633074-6965ca790522?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHjb2xsZWdlJTIwY2FtcHVzfGVufDB8fHx8MTc2MjE3MTExM3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "college campus"
     },
     {
       "id": "exp-hackathon",
       "description": "People collaborating at a hackathon event",
-      "imageUrl": "https://images.unsplash.com/photo-1632910121591-29e2484c0259?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZW9wbGUlMjBjb2Rpbmd8ZW58MHx8fHwxNzYyMTQyMTMzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1632910121591-29e2484c0259?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZW9wbGUlMjBjb2Rpbmd8ZW58MHx8fHwxNzYyMTQyMTMzfDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "people coding"
     },
     {
@@ -74,15 +74,21 @@
     },
     {
       "id": "exp-tgbh-team",
-      "description": "Illustration of the hackathon team working together.",
-      "imageUrl": "https://images.unsplash.com/photo-1755053757627-7c8276e20777?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoYWNrYXRob24lMjB0ZWFtJTIwYW5pbWV8ZW58MHx8fHwxNzYyMjQyNzI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "hackathon team anime"
+      "description": "The hackathon team at The Great Bengaluru Hackathon.",
+      "imageUrl": "https://github.com/SomaanRauniyar/portfolio_images/blob/main/Screenshot%202025-11-04%20131847.png?raw=true",
+      "imageHint": "hackathon team"
     },
     {
       "id": "exp-tgbh-certificate",
       "description": "Certificate for being a top 5 finalist",
-      "imageUrl": "https://images.unsplash.com/photo-1587653478919-9cdd825ea821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhd2FyZCUyMGNlcnRpZmljYXRlfGVufDB8fHx8MTc2MjEzNTM3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://github.com/SomaanRauniyar/portfolio_images/blob/main/Screenshot%202025-11-04%20131906.png?raw=true",
       "imageHint": "award certificate"
+    },
+    {
+      "id": "exp-tgbh-slide",
+      "description": "Presentation slide from The Great Bengaluru Hackathon.",
+      "imageUrl": "https://github.com/SomaanRauniyar/portfolio_images/blob/main/Screenshot%202025-11-04%20131923.png?raw=true",
+      "imageHint": "presentation slide"
     },
     {
       "id": "exp-hdfc",
@@ -123,7 +129,7 @@
     {
       "id": "exp-quant-cert",
       "description": "Certificate for quantitative techniques workshop",
-      "imageUrl": "https://images.unsplash.com/photo-1570823903328-323fa60a1697?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMGNlcnRpZmljYXRlfGVufDB8fHx8MTc2MjIyMTQ1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1570823903328-323fa60a1697?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMGNlcnRpZmljYXRlfGVufDB8fHx8MTc2MjIyMTQ1MXww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "workshop certificate"
     },
     {
@@ -208,7 +214,7 @@
     },
     {
       "id": "skill-cicd",
-      "imageUrl": "https://images.unsplash.com/photo-1505695715220-3a366d958259?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhdXRvbWF0aW9uJTIwcGlwZWxpbmV8ZW58MHx8fHwxNzYyMjEwOTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1505695715220-3a366d958259?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhdXRvbWF0aW9uJTIwcGlwZWxpbmV8ZW58MHx8fHwxNzYyMjEwOTc0fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "automation pipeline"
     },
     {
