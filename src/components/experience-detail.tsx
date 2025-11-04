@@ -18,7 +18,7 @@ import {
 import { Button } from './ui/button';
 import { ExternalLink } from 'lucide-react';
 import type { Experience } from '@/lib/types';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 
 interface ExperienceDetailProps {
   experience: Experience;
@@ -31,48 +31,57 @@ export function ExperienceDetail({
   isOpen,
   onOpenChange,
 }: ExperienceDetailProps) {
-  // Correctly get all image IDs associated with the experience.
-  const mediaImageIds = experience.media?.map(m => m.id) || [];
-  const allImageIds = [experience.imageId, ...mediaImageIds];
-
-  // Create a unique, ordered list of image objects by finding them in PlaceHolderImages.
-  const uniqueImages = Array.from(new Set(allImageIds))
+  // Correctly get all image objects associated with the experience.
+  const allImageIds = [experience.imageId, ...(experience.media?.map(m => m.id) || [])];
+  const uniqueImages: ImagePlaceholder[] = Array.from(new Set(allImageIds))
     .map(id => PlaceHolderImages.find(img => img.id === id))
-    .filter((img): img is NonNullable<typeof img> => !!img);
+    .filter((img): img is ImagePlaceholder => !!img);
 
+  // Function to convert markdown-like bold to HTML bold
+  const formatDetails = (details: string) => {
+    return details.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br />');
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl bg-card border-border text-foreground p-0">
-        <div className="grid md:grid-cols-10">
-            <div className="relative md:col-span-4 h-64 md:h-full min-h-[300px]">
-                <Carousel className="w-full h-full">
-                <CarouselContent className='h-full'>
-                    {uniqueImages.map((image, index) => (
-                    <CarouselItem key={index} className='h-full'>
-                        <div className="relative w-full h-full">
-                        <Image
-                            src={image.imageUrl}
-                            alt={experience.title}
-                            fill
-                            className="object-cover rounded-t-lg md:rounded-l-lg md:rounded-t-none"
-                            data-ai-hint={image.imageHint}
-                        />
-                        </div>
-                    </CarouselItem>
-                    ))}
-                </CarouselContent>
-                {uniqueImages.length > 1 && (
-                    <>
-                        <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 z-10" />
-                        <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 z-10" />
-                    </>
+        <div className="grid md:grid-cols-10 h-[600px]">
+            {/* Right Column (Image Carousel) */}
+            <div className="relative md:col-span-4 h-64 md:h-full min-h-[300px] bg-muted">
+                {uniqueImages.length > 0 ? (
+                    <Carousel className="w-full h-full">
+                    <CarouselContent className='h-full'>
+                        {uniqueImages.map((image, index) => (
+                        <CarouselItem key={image.id || index} className='h-full'>
+                            <div className="relative w-full h-full">
+                            <Image
+                                src={image.imageUrl}
+                                alt={experience.title}
+                                fill
+                                className="object-cover rounded-t-lg md:rounded-l-lg md:rounded-t-none"
+                                data-ai-hint={image.imageHint}
+                            />
+                            </div>
+                        </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    {uniqueImages.length > 1 && (
+                        <>
+                            <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 z-10" />
+                            <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 z-10" />
+                        </>
+                    )}
+                    </Carousel>
+                ) : (
+                    <div className="flex items-center justify-center h-full text-muted-foreground">
+                        <p>No images available</p>
+                    </div>
                 )}
-                </Carousel>
             </div>
 
-            <div className="md:col-span-6 flex flex-col p-6">
-                <DialogHeader>
+            {/* Left Column (Text Content) */}
+            <div className="md:col-span-6 flex flex-col p-6 overflow-y-auto">
+                <DialogHeader className="text-left">
                     <DialogTitle className="font-headline text-2xl text-primary">{experience.title}</DialogTitle>
                     <p className="text-sm text-muted-foreground">{experience.duration}</p>
                 </DialogHeader>
@@ -81,7 +90,10 @@ export function ExperienceDetail({
                   {experience.keyMetric}
                 </div>
 
-                <div className="my-4 text-sm text-foreground overflow-y-auto max-h-[250px] pr-2 prose prose-invert prose-sm" dangerouslySetInnerHTML={{ __html: experience.details }} />
+                <div 
+                  className="my-4 text-sm text-foreground prose prose-invert prose-sm" 
+                  dangerouslySetInnerHTML={{ __html: formatDetails(experience.details) }} 
+                />
                 
                 <div className="mt-auto pt-4 border-t border-border">
                     {experience.tags && (
@@ -99,7 +111,6 @@ export function ExperienceDetail({
                                 <ExternalLink className="mr-2 h-4 w-4" />
                                 {link.label}
                                 </Link>
-
                             </Button>
                             ))}
                         </div>

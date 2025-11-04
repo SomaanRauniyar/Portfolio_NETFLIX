@@ -109,11 +109,12 @@ export const experiences: Experience[] = [
         keyMetric: 'TOP 5 FINALIST (4700+)',
         duration: 'March 15th - 16th, 2025',
         description: 'Achieved 1st place in track and became a Top 5 Finalist with a privacy-preserving AI proctoring system.',
-        details: '**Achievement:** **Top 5 Finalist** at PES University (**4700+ participants**). Secured **1st place in track at RVCE**. Recognized among the **Top 27 participants** overall. **Project:** **Non-Invasive Proctoring System**—a **privacy-preserving AI** solution aligned with government regulations.',
+        details: `**Achievement:** Secured **Top 5 Finalist** at PES University (**4700+ participants**). Recognized among the **Top 27 participants** overall, securing **1st place in track** at RVCE.
+**Project:** **Non-Invasive Proctoring System**—a **privacy-preserving AI solution** aligned with government regulations.`,
         imageId: 'exp-tgbh-team',
         tags: ['Behavioral Analytics', 'Anomaly Detection', 'Ethical AI'],
         color: 'gold',
-        media: [{ type: 'image', id: 'exp-tgbh-team' }, { type: 'image', id: 'exp-tgbh-certificate' }, { type: 'image', id: 'exp-tgbh-slide' }],
+        media: [{ type: 'image', id: 'exp-tgbh-slide' }, { type: 'image', id: 'exp-tgbh-certificate' }, { type: 'image', id: 'exp-tgbh-team' }],
     },
     {
         id: 'exp-hdfc',
