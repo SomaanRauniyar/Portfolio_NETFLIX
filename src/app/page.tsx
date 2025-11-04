@@ -2,11 +2,14 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { ProjectCarousel } from '@/components/project-carousel';
 import { projects, experiences } from '@/lib/data';
 import { ExperienceCard } from '@/components/experience-card';
+import { ProjectCard } from '@/components/project-card';
+import { ExperienceDetail } from '@/components/experience-detail';
+import type { Experience, Project } from '@/lib/types';
 import {
   Carousel,
   CarouselContent,
@@ -14,8 +17,12 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
+import { ProjectDetail } from '@/components/project-detail';
 
 export default function Home() {
+  const [selectedExperience, setSelectedExperience] = useState<Experience | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
   return (
     <div className="flex flex-col min-h-screen">
       <section className="relative w-full h-screen min-h-[700px] flex items-center justify-start text-left overflow-hidden">
@@ -48,7 +55,24 @@ export default function Home() {
       </section>
 
       <div className="container py-12 md:py-24 space-y-16">
-        <ProjectCarousel projects={projects} title="Projects" />
+        <div>
+            <h3 className="font-headline text-2xl font-bold tracking-tight mb-4 text-white">Projects</h3>
+            <Carousel opts={{ align: 'start', loop: false }} className="w-full">
+                <CarouselContent className="-ml-4">
+                {projects.map((project) => (
+                    <CarouselItem
+                        key={project.id}
+                        className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
+                    >
+                        <ProjectCard project={project} onCardClick={() => setSelectedProject(project)} />
+                    </CarouselItem>
+                ))}
+                </CarouselContent>
+                <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
+                <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:flex" />
+            </Carousel>
+        </div>
+
 
         <div>
           <h3 className="font-headline text-2xl font-bold tracking-tight mb-4 text-white">Experience</h3>
@@ -65,7 +89,7 @@ export default function Home() {
                   key={experience.id}
                   className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
                 >
-                  <ExperienceCard experience={experience} />
+                  <ExperienceCard experience={experience} onCardClick={() => setSelectedExperience(experience)} />
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -74,6 +98,30 @@ export default function Home() {
           </Carousel>
         </div>
       </div>
+      
+      {selectedExperience && (
+        <ExperienceDetail 
+            experience={selectedExperience} 
+            isOpen={!!selectedExperience}
+            onOpenChange={(isOpen) => {
+                if (!isOpen) {
+                    setSelectedExperience(null);
+                }
+            }}
+        />
+      )}
+
+      {selectedProject && (
+        <ProjectDetail
+          project={selectedProject}
+          isOpen={!!selectedProject}
+          onOpenChange={(isOpen) => {
+            if (!isOpen) {
+              setSelectedProject(null);
+            }
+          }}
+        />
+      )}
     </div>
   );
 }

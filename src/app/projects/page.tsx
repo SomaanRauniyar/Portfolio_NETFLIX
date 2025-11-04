@@ -1,11 +1,17 @@
+'use client';
+
+import { useState } from 'react';
 import { projects } from '@/lib/data';
 import { ProjectCarousel } from '@/components/project-carousel';
 import { Github, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { ProjectDetail } from '@/components/project-detail';
+import type { Project } from '@/lib/types';
 
 export default function ProjectsPage() {
   const deployedProjects = projects.filter(p => p.liveUrl && p.liveUrl !== '#');
   const hackathonProjects = projects.filter(p => p.tags.includes('Hackathon'));
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
     <div className="container py-12 md:py-24 space-y-16">
@@ -18,8 +24,8 @@ export default function ProjectsPage() {
         </p>
       </div>
 
-      <ProjectCarousel projects={deployedProjects} title="Deployed & Core Competency" />
-      <ProjectCarousel projects={hackathonProjects} title="Hackathons & Innovations" />
+      <ProjectCarousel projects={deployedProjects} title="Deployed & Core Competency" onCardClick={setSelectedProject} />
+      <ProjectCarousel projects={hackathonProjects} title="Hackathons & Innovations" onCardClick={setSelectedProject} />
 
 
       <div className="mt-16">
@@ -40,6 +46,18 @@ export default function ProjectsPage() {
             </div>
           </Link>
       </div>
+
+      {selectedProject && (
+        <ProjectDetail
+          project={selectedProject}
+          isOpen={!!selectedProject}
+          onOpenChange={(isOpen) => {
+            if (!isOpen) {
+              setSelectedProject(null);
+            }
+          }}
+        />
+      )}
     </div>
   );
 }

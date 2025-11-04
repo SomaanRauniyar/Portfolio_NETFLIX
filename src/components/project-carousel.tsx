@@ -13,9 +13,10 @@ import type { Project } from "@/lib/types"
 interface ProjectCarouselProps {
     projects: Project[];
     title?: string;
+    onCardClick?: (project: Project) => void;
 }
 
-export function ProjectCarousel({ projects, title }: ProjectCarouselProps) {
+export function ProjectCarousel({ projects, title, onCardClick }: ProjectCarouselProps) {
   return (
     <div className="relative">
       {title && <h3 className="font-headline text-2xl font-bold tracking-tight mb-4 text-white">{title}</h3>}
@@ -29,7 +30,7 @@ export function ProjectCarousel({ projects, title }: ProjectCarouselProps) {
         <CarouselContent className="-ml-4">
           {projects.map((project, index) => (
             <CarouselItem key={index} className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5 project-card-container">
-                <ProjectCard project={project} />
+                <ProjectCard project={project} onCardClick={onCardClick ? () => onCardClick(project) : undefined} />
             </CarouselItem>
           ))}
         </CarouselContent>
