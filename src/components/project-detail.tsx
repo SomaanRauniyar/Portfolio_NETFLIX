@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from './ui/button';
-import { Github, PlayCircle } from 'lucide-react';
+import { Github, PlayCircle, FileText } from 'lucide-react';
 import type { Project } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from './ui/badge';
@@ -75,6 +75,14 @@ export function ProjectDetail({
                         GitHub
                         </Link>
                     </Button>
+                    {project.presentationUrl && project.presentationUrl !== '#' && (
+                        <Button asChild variant="outline" size="sm">
+                            <Link href={project.presentationUrl} target="_blank" rel="noopener noreferrer">
+                                <FileText className="mr-2 h-4 w-4" />
+                                Presentation
+                            </Link>
+                        </Button>
+                    )}
                 </div>
             </div>
           </div>

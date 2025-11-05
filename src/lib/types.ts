@@ -5,6 +5,7 @@ export interface Project {
   imageId: string;
   githubUrl: string;
   liveUrl?: string;
+  presentationUrl?: string;
   tags: string[];
 }
 

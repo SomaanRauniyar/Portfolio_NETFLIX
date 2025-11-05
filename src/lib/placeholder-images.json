@@ -9,8 +9,14 @@
     {
       "id": "project-geomad",
       "description": "A map showing disease outbreak predictions",
-      "imageUrl": "https://images.unsplash.com/photo-1579034293915-f65345702589?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYXAlMjBoZWFsdGglMjBkYXRhfGVufDB8fHx8MTc2MjY1NTg0MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/geomap-health/1080/1600",
       "imageHint": "map health data"
+    },
+    {
+      "id": "project-password-analyzer",
+      "description": "Cybersecurity lock with analytics overlay",
+      "imageUrl": "https://picsum.photos/seed/password-security/1080/1600",
+      "imageHint": "security analysis"
     },
     {
       "id": "project-datainsight-pro",
@@ -39,32 +45,38 @@
     {
       "id": "exp-srm-university",
       "description": "A university campus building",
-      "imageUrl": "https://images.unsplash.com/flagged/photo-1554473675-d0904f3cbf38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx1bml2ZXJzaXR5JTIwY2FtcHVzfGVufDB8fHx8MTc2MjE0MjQ4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/experience/srm-campus.png",
       "imageHint": "university campus"
     },
     {
       "id": "exp-srm-campus",
-      "description": "A wide shot of a university campus",
-      "imageUrl": "https://images.unsplash.com/photo-1591192633074-6965ca790522?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHjb2xsZWdlJTIwY2FtcHVzfGVufDB8fHx8MTc2MjE3MTExM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "college campus"
+      "description": "SRM Tech Park campus building",
+      "imageUrl": "/experience/srm-campus.png",
+      "imageHint": "SRM campus"
     },
     {
       "id": "exp-hackathon",
       "description": "People collaborating at a hackathon event",
-      "imageUrl": "https://images.unsplash.com/photo-1632910121591-29e2484c0259?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZW9wbGUlMjBjb2Rpbmd8ZW58MHx8fHwxNzYyMTQyMTMzfDA&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "people coding"
+      "imageUrl": "/experience/hackrush-cert.png",
+      "imageHint": "hackathon certificate"
     },
     {
       "id": "exp-aerospanza",
       "description": "Abstract image of aerospace technology",
-      "imageUrl": "https://images.unsplash.com/photo-1735081011442-66c6db9e2570?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWVyb3NwYWNlJTIwdGVjaHxlbnwwfHx8fDE3NjIyMDU3Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/aerospanza/1080/1600",
       "imageHint": "aerospace tech"
+    },
+    {
+      "id": "exp-aerospanza-ui1",
+      "description": "AeroSense frontend screenshot",
+      "imageUrl": "/experience/aerospanza/aerosense1.png",
+      "imageHint": "aerosense ui"
     },
     {
       "id": "exp-aerospanza-award",
       "description": "Image of an award for the Aerospanza hackathon",
-      "imageUrl": "https://images.unsplash.com/photo-1594539121469-6927a4e63710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYWNrYXRob24lMjBjZXJ0aWZpY2F0ZXxlbnwwfHx8fDE3NjIyMjEyODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "hackathon certificate"
+      "imageUrl": "https://picsum.photos/seed/aerospanza-award/1080/1600",
+      "imageHint": "Aerospanza award"
     },
     {
       "id": "exp-tgbh",
@@ -75,62 +87,121 @@
     {
       "id": "exp-tgbh-team",
       "description": "The hackathon team at The Great Bengaluru Hackathon.",
-      "imageUrl": "https://github.com/SomaanRauniyar/portfolio_images/blob/main/Screenshot%202025-11-04%20131847.png?raw=true",
+      "imageUrl": "/experience/tgbh-top27.png",
       "imageHint": "hackathon team"
     },
+    { "id": "exp-tgbh-photo-1", "description": "TGBH gallery 1", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.08 PM.jpeg", "imageHint": "tgbh" },
+    { "id": "exp-tgbh-photo-2", "description": "TGBH gallery 2", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.09 PM.jpeg", "imageHint": "tgbh" },
+    { "id": "exp-tgbh-photo-3", "description": "TGBH gallery 3", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.09 PM (1).jpeg", "imageHint": "tgbh" },
+    { "id": "exp-tgbh-photo-4", "description": "TGBH gallery 4", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.10 PM.jpeg", "imageHint": "tgbh" },
+    { "id": "exp-tgbh-photo-5", "description": "TGBH gallery 5", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.10 PM (1).jpeg", "imageHint": "tgbh" },
+    { "id": "exp-tgbh-photo-6", "description": "TGBH gallery 6", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.39 PM.jpeg", "imageHint": "tgbh" },
+    { "id": "exp-tgbh-photo-7", "description": "TGBH gallery 7", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.39 PM (1).jpeg", "imageHint": "tgbh" },
+    { "id": "exp-tgbh-photo-8", "description": "TGBH gallery 8", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.39 PM (2).jpeg", "imageHint": "tgbh" },
+    { "id": "exp-tgbh-photo-9", "description": "TGBH gallery 9", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.40 PM.jpeg", "imageHint": "tgbh" },
+    { "id": "exp-tgbh-photo-10", "description": "TGBH gallery 10", "imageUrl": "/experience/tgbh/WhatsApp Image 2025-11-05 at 12.02.40 PM (1).jpeg", "imageHint": "tgbh" },
     {
       "id": "exp-tgbh-certificate",
       "description": "Certificate for being a top 5 finalist",
-      "imageUrl": "https://github.com/SomaanRauniyar/portfolio_images/blob/main/Screenshot%202025-11-04%20131906.png?raw=true",
-      "imageHint": "award certificate"
+      "imageUrl": "/experience/tgbh-top27.png",
+      "imageHint": "TGBH certificate"
     },
     {
       "id": "exp-tgbh-slide",
       "description": "Presentation slide from The Great Bengaluru Hackathon.",
-      "imageUrl": "https://github.com/SomaanRauniyar/portfolio_images/blob/main/Screenshot%202025-11-04%20131923.png?raw=true",
+      "imageUrl": "/experience/tgbh-top27.png",
       "imageHint": "presentation slide"
+    },
+    {
+      "id": "exp-tgbh-top27",
+      "description": "Certificate of appreciation for Top 27 participants",
+      "imageUrl": "/experience/tgbh-top27.png",
+      "imageHint": "TGBH top 27 certificate"
     },
     {
       "id": "exp-hdfc",
       "description": "HDFC Life Insurance company logo on a building",
-      "imageUrl": "https://images.unsplash.com/photo-1462396240927-52058a6a84ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb3Jwb3JhdGUlMjBidWlsZGluZ3xlbnwwfHx8fDE3NjIxMTM0MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "corporate building"
+      "imageUrl": "/experience/hdfc-letter.png",
+      "imageHint": "HDFC internship letter"
     },
+    { "id": "exp-hdfc-photo-1", "description": "HDFC internship gallery 1", "imageUrl": "/experience/hdfc/WhatsApp Image 2025-11-05 at 11.55.14 AM.jpeg", "imageHint": "hdfc internship" },
+    { "id": "exp-hdfc-photo-2", "description": "HDFC internship gallery 2", "imageUrl": "/experience/hdfc/WhatsApp Image 2025-11-05 at 11.55.15 AM.jpeg", "imageHint": "hdfc internship" },
+    { "id": "exp-hdfc-photo-3", "description": "HDFC internship gallery 3", "imageUrl": "/experience/hdfc/WhatsApp Image 2025-11-05 at 11.55.15 AM (1).jpeg", "imageHint": "hdfc internship" },
+    { "id": "exp-hdfc-photo-4", "description": "HDFC internship gallery 4", "imageUrl": "/experience/hdfc/WhatsApp Image 2025-11-05 at 11.55.16 AM.jpeg", "imageHint": "hdfc internship" },
+    { "id": "exp-hdfc-photo-5", "description": "HDFC internship gallery 5", "imageUrl": "/experience/hdfc/WhatsApp Image 2025-11-05 at 11.55.16 AM (1).jpeg", "imageHint": "hdfc internship" },
+    { "id": "exp-hdfc-photo-6", "description": "HDFC internship gallery 6", "imageUrl": "/experience/hdfc/WhatsApp Image 2025-11-05 at 11.55.17 AM.jpeg", "imageHint": "hdfc internship" },
+    { "id": "exp-hdfc-photo-7", "description": "HDFC internship gallery 7", "imageUrl": "/experience/hdfc/WhatsApp Image 2025-11-05 at 11.55.17 AM (1).jpeg", "imageHint": "hdfc internship" },
     {
       "id": "exp-hdfc-letter",
-      "description": "Internship offer or completion letter",
-      "imageUrl": "https://images.unsplash.com/photo-1644329771977-0a8c6e31928ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvZmZpY2lhbCUyMGRvY3VtZW50fGVufDB8fHx8MTc2MjExNjM0NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "official document"
+      "description": "HDFC Life internship completion letter",
+      "imageUrl": "/experience/hdfc-letter.png",
+      "imageHint": "HDFC internship letter"
+    },
+    {
+      "id": "exp-oracle-badge",
+      "description": "Oracle Cloud Infrastructure 2024 Certified Foundations Associate badge",
+      "imageUrl": "/experience/oracle-badge.jpg",
+      "imageHint": "Oracle certification badge"
+    },
+    {
+      "id": "exp-oracle-score",
+      "description": "Oracle examination score report",
+      "imageUrl": "/experience/oracle-score.png",
+      "imageHint": "Oracle score report"
+    },
+    {
+      "id": "exp-cisco-ids",
+      "description": "Cisco Introduction to Data Science certificate",
+      "imageUrl": "/experience/cisco-ids.png",
+      "imageHint": "Cisco data science certificate"
+    },
+    {
+      "id": "exp-great-learning",
+      "description": "Great Learning Java Programming certificate",
+      "imageUrl": "/experience/great-learning.jpg",
+      "imageHint": "Great Learning certificate"
+    },
+    {
+      "id": "exp-volunteering",
+      "description": "Volunteering work certificate",
+      "imageUrl": "/experience/volunteering.png",
+      "imageHint": "volunteering certificate"
+    },
+    {
+      "id": "exp-stanford-ml",
+      "description": "Stanford Machine Learning certificate",
+      "imageUrl": "/experience/stanfordMachineLearning.png",
+      "imageHint": "Stanford ML certificate"
     },
     {
       "id": "exp-intel",
       "description": "Intel logo on a blue background",
-      "imageUrl": "https://images.unsplash.com/photo-1627843563095-f6e94676cfe0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxJTlRFTCUyMGxvZ298ZW58MHx8fHwxNzYyMjA1Nzc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "intel logo"
+      "imageUrl": "/experience/intel-unnati-cert.png",
+      "imageHint": "Intel Unnati certificate"
     },
     {
       "id": "exp-intel-cert",
       "description": "Certificate for Intel Unnati workshop",
-      "imageUrl": "https://images.unsplash.com/photo-1614850715694-e1f038b31d23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b3Jrc2hvcCUyMGNlcnRpZmljYXRlfGVufDB8fHx8MTc2MjIyMTE0MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "workshop certificate"
+      "imageUrl": "/experience/intel-unnati-cert.png",
+      "imageHint": "Intel Unnati certificate"
     },
     {
       "id": "exp-hackrush-cert",
       "description": "Certificate for HackRush 1.0",
-      "imageUrl": "https://images.unsplash.com/photo-1594539121469-6927a4e63710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYWNrYXRob24lMjBjZXJ0aWZpY2F0ZXxlbnwwfHx8fDE3NjIyMjEyODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "hackathon certificate"
+      "imageUrl": "/experience/hackrush-cert.png",
+      "imageHint": "HackRush certificate"
     },
     {
       "id": "exp-quant-tech",
       "description": "Abstract visualization of quantitative data",
-      "imageUrl": "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxxdWFudGl0YXRpdmUlMjBkYXRhfGVufDB8fHx8MTc2MjIyMTQ1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/experience/quant-cert.png",
       "imageHint": "quantitative data"
     },
     {
       "id": "exp-quant-cert",
       "description": "Certificate for quantitative techniques workshop",
-      "imageUrl": "https://images.unsplash.com/photo-1570823903328-323fa60a1697?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMGNlcnRpZmljYXRlfGVufDB8fHx8MTc2MjIyMTQ1MXww&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "workshop certificate"
+      "imageUrl": "/experience/quant-cert.png",
+      "imageHint": "quantitative techniques certificate"
     },
     {
       "id": "skill-scikit-learn",

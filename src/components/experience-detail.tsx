@@ -16,7 +16,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { Button } from './ui/button';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, FileText } from 'lucide-react';
 import type { Experience } from '@/lib/types';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 
@@ -76,14 +76,25 @@ export function ExperienceDetail({
                 )}
                 {experience.links && (
                     <div className="flex flex-col gap-2">
-                        {experience.links.map(link => (
-                        <Button asChild variant="outline" size="sm" key={link.url}>
-                            <Link href={link.url} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="mr-2 h-4 w-4" />
-                            {link.label}
-                            </Link>
-                        </Button>
-                        ))}
+                        {experience.links.map(link => {
+                            const isPresentation = link.label.toLowerCase().includes('presentation') || 
+                                                   link.label.toLowerCase().includes('ppt') || 
+                                                   link.url.toLowerCase().includes('.ppt') ||
+                                                   link.url.toLowerCase().includes('.pptx') ||
+                                                   link.url.toLowerCase().includes('presentation');
+                            return (
+                                <Button asChild variant="outline" size="sm" key={link.url}>
+                                    <Link href={link.url} target="_blank" rel="noopener noreferrer">
+                                    {isPresentation ? (
+                                        <FileText className="mr-2 h-4 w-4" />
+                                    ) : (
+                                        <ExternalLink className="mr-2 h-4 w-4" />
+                                    )}
+                                    {link.label}
+                                    </Link>
+                                </Button>
+                            );
+                        })}
                     </div>
                 )}
             </div>
